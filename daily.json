@@ -1,0 +1,9 @@
+{
+  "shorts_per_day": 1,
+  "approval_required": true,
+  "post_via": "buffer",
+  "buffer_youtube_channel_id": null,
+  "youtube_category_id": "27",
+  "credits_per_short_max": 260,
+  "min_balance_shorts": 3
+}
