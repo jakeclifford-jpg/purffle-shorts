@@ -1,0 +1,328 @@
+{
+ "topic": "Witold Pilecki, the Polish officer who let himself be captured to get inside Auschwitz",
+ "title": "The Man Who Got Himself Sent to Auschwitz",
+ "hook_text": "He walked into Auschwitz",
+ "style": "story",
+ "category": "education",
+ "description": "In 1940 Witold Pilecki let the Nazis arrest him so he could get inside Auschwitz. He survived it. His own country didn't let him survive what came next.",
+ "hashtags": [
+  "history",
+  "ww2",
+  "shorts"
+ ],
+ "tags": [
+  "witold pilecki",
+  "auschwitz",
+  "ww2 history",
+  "true story"
+ ],
+ "characters": {
+  "pilecki": "a lean Polish officer around 40 with a narrow face, close-cropped light brown hair, calm grey eyes, worn grey overcoat (later a striped prisoner uniform)"
+ },
+ "scenes": [
+  {
+   "narration": "He lets the Nazis arrest him. On purpose.",
+   "emphasis": [
+    "purpose"
+   ],
+   "framing": "close-up",
+   "image_prompt": "low angle close-up, a calm Polish man in a grey overcoat raising his hands as a German soldier's rifle swings into frame, Warsaw street dusk",
+   "motion": "he lifts his hands slowly and holds eye contact, fast push-in",
+   "character": "pilecki"
+  },
+  {
+   "narration": "Warsaw, 1940. The Germans are rounding up two thousand men.",
+   "emphasis": [
+    "thousand"
+   ],
+   "framing": "wide",
+   "image_prompt": "high overhead wide shot, lines of men marched down a cobbled Warsaw street by soldiers, trucks waiting, grey haze",
+   "motion": "the column shuffles forward, camera cranes down"
+  },
+  {
+   "narration": "Witold Pilecki could hide. He doesn't.",
+   "emphasis": [
+    "doesn't"
+   ],
+   "framing": "mid",
+   "image_prompt": "framed through a doorway, the man stepping out of a building into the street of soldiers, light falling on his face",
+   "motion": "he steps forward into the light, camera pushes through the doorway",
+   "character": "pilecki"
+  },
+  {
+   "narration": "He carries fake papers in another man's name.",
+   "emphasis": [
+    "fake"
+   ],
+   "framing": "close-up",
+   "image_prompt": "extreme close-up of a worn identity card held in a thumb and finger, lamplight, the man's eyes blurred behind it",
+   "motion": "the thumb slides over the name, slow push-in"
+  },
+  {
+   "narration": "His mission: get inside Auschwitz.",
+   "emphasis": [
+    "Auschwitz"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide establishing shot, the brick gate of a camp at night, searchlights sweeping through fog, barbed wire foreground",
+   "motion": "searchlights sweep, camera cranes up over the wire"
+  },
+  {
+   "narration": "Two days later, he's prisoner 4859.",
+   "emphasis": [
+    "4859"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, a striped prisoner jacket with a number patch being pinned on, the man's jaw set, harsh light",
+   "motion": "the hands press the patch on, push-in on his eyes",
+   "character": "pilecki"
+  },
+  {
+   "narration": "Inside, men are starved and beaten to death.",
+   "emphasis": [
+    "starved"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide shot, thin silhouettes of prisoners standing in rows in a muddy yard at dawn, cold mist, guard tower behind",
+   "motion": "mist drifts across the yard, slow pan"
+  },
+  {
+   "narration": "He nearly dies of pneumonia.",
+   "emphasis": [
+    "pneumonia"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, the prisoner shivering on a wooden bunk, breath fogging, cold blue barrack light",
+   "motion": "he coughs and pulls a thin blanket tighter, slow push-in",
+   "character": "pilecki"
+  },
+  {
+   "narration": "But he survives. And he starts building a secret army.",
+   "emphasis": [
+    "army"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, the prisoner whispering to another inmate behind a barrack wall, a sliver of light between boards",
+   "motion": "the other man nods, camera drifts between them",
+   "character": "pilecki"
+  },
+  {
+   "narration": "Cells of five men. Then dozens. Then hundreds.",
+   "emphasis": [
+    "hundreds"
+   ],
+   "framing": "wide",
+   "image_prompt": "high overhead shot, small groups of prisoners exchanging glances across a work yard, each group lit by a shaft of light",
+   "motion": "one by one the groups look up, camera cranes higher"
+  },
+  {
+   "narration": "They sneak food and clothes to the weakest.",
+   "emphasis": [
+    "food"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, a hand passing a heel of bread under a bunk to a trembling hand, dim barrack light",
+   "motion": "the bread changes hands, rack focus"
+  },
+  {
+   "narration": "They build a secret radio.",
+   "emphasis": [
+    "radio"
+   ],
+   "framing": "close-up",
+   "image_prompt": "extreme close-up, rough hands twisting wires inside a hidden radio set under floorboards, a candle stub glowing",
+   "motion": "a spark jumps from the wire, push-in"
+  },
+  {
+   "narration": "And he smuggles reports out to the Resistance.",
+   "emphasis": [
+    "reports"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, a folded paper slipped into a laundry bundle carried past a guard, overcast light",
+   "motion": "the bundle passes the guard, camera tracks with it"
+  },
+  {
+   "narration": "They become one of the Allies' main sources on Auschwitz.",
+   "emphasis": [
+    "Allies"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide shot, an intelligence officer in London reading a crumpled report under a green desk lamp, maps on the wall",
+   "motion": "he lowers the paper, slow push-in on his face"
+  },
+  {
+   "narration": "He's waiting for an attack to free the camp.",
+   "emphasis": [
+    "attack"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, the prisoner staring at the sky through barbed wire at dusk, waiting, pink light",
+   "motion": "his eyes scan the sky, camera pushes past the wire",
+   "character": "pilecki"
+  },
+  {
+   "narration": "It never comes.",
+   "emphasis": [
+    "never"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide shot, an empty grey sky over the camp fence, a single crow lifting off a post",
+   "motion": "the crow flies away, slow pull-back"
+  },
+  {
+   "narration": "So one night in April 1943, on a shift at the camp bakery, he makes his move.",
+   "emphasis": [
+    "move"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, the prisoner kneading dough by an oven glow in a bakery outside the fence, eyes on the door",
+   "motion": "he wipes his hands and glances at the door, push-in",
+   "character": "pilecki"
+  },
+  {
+   "narration": "He and two friends force open a metal door.",
+   "emphasis": [
+    "door"
+   ],
+   "framing": "close-up",
+   "image_prompt": "low angle close-up, three hands straining against a heavy iron door, it cracks open to night air",
+   "motion": "the door grinds open toward camera, flour dust swirls"
+  },
+  {
+   "narration": "They overpower a guard, cut the phone line, and lock the SS men in a shed.",
+   "emphasis": [
+    "lock"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, the prisoner slamming a wooden shed door shut and dropping the latch, moonlight",
+   "motion": "the latch drops, camera whips to the cut phone wire swinging",
+   "character": "pilecki"
+  },
+  {
+   "narration": "Then they run. Bullets fly. One hits him. He keeps running.",
+   "emphasis": [
+    "running"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide shot, three figures sprinting across a moonlit field toward a black treeline, muzzle flashes far behind",
+   "motion": "they run toward camera, camera tracks backward"
+  },
+  {
+   "narration": "He escapes Auschwitz alive.",
+   "emphasis": [
+    "alive"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, the escaped man collapsing against a tree at dawn, breathing hard, first light on his face",
+   "motion": "his eyes close in relief, slow push-in",
+   "character": "pilecki"
+  },
+  {
+   "narration": "He fights in the Warsaw Uprising. And when the war ends, he goes undercover again. This time against the communists.",
+   "emphasis": [
+    "communists"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, the man in a civilian coat on a ruined Warsaw street passing a note to a contact, red banner overhead",
+   "motion": "the note passes, camera pans up to the banner",
+   "character": "pilecki"
+  },
+  {
+   "narration": "In 1947, his own country arrests him.",
+   "emphasis": [
+    "own"
+   ],
+   "framing": "mid",
+   "image_prompt": "framed through prison bars, the man being shoved into a bare cell by secret police, a single bulb swinging",
+   "motion": "the door slams, the bulb swings",
+   "character": "pilecki"
+  },
+  {
+   "narration": "They torture him. He gives up no one.",
+   "emphasis": [
+    "no"
+   ],
+   "framing": "close-up",
+   "image_prompt": "extreme close-up, the man's bruised face in harsh interrogation light, eyes steady and silent",
+   "motion": "his eyes stay fixed, very slow push-in",
+   "character": "pilecki"
+  },
+  {
+   "narration": "A show trial. A death sentence.",
+   "emphasis": [
+    "death"
+   ],
+   "framing": "wide",
+   "image_prompt": "low angle wide shot, a stern judge in a grand courtroom under a red banner, the defendant small in the dock",
+   "motion": "the judge stands, camera cranes up"
+  },
+  {
+   "narration": "Auschwitz survivors beg for mercy.",
+   "emphasis": [
+    "mercy"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, a gaunt old man with a camp number tattoo writing a letter by candlelight",
+   "motion": "he folds the letter, slow push-in"
+  },
+  {
+   "narration": "The prime minister writes that he must be treated harshly.",
+   "emphasis": [
+    "harshly"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, a pen signing a document on a polished desk, a Polish government seal beside it, cold window light",
+   "motion": "the pen finishes the signature, rack focus up"
+  },
+  {
+   "narration": "The prime minister was an Auschwitz survivor too.",
+   "emphasis": [
+    "survivor"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, a stern bald politician in a dark suit staring out of a window, rain on the glass",
+   "motion": "he turns from the window, slow push-in on his face"
+  },
+  {
+   "narration": "May 1948. Pilecki is shot in the back of the head.",
+   "emphasis": [
+    "1948"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide shot, an empty prison courtyard at dawn, a single bare wall, long shadows, no figures shown",
+   "motion": "the light shifts, camera slowly pulls back"
+  },
+  {
+   "narration": "His body has never been found.",
+   "emphasis": [
+    "never"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide shot, rows of grey headstones in fog at a vast Warsaw cemetery, one bare patch of earth",
+   "motion": "fog drifts, camera cranes up"
+  },
+  {
+   "narration": "The Nazis couldn't kill him.",
+   "emphasis": [
+    "Nazis"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, the prisoner in stripes behind barbed wire, looking straight at the viewer, dusk light",
+   "motion": "he lifts his chin, slow push-in",
+   "character": "pilecki"
+  },
+  {
+   "narration": "His own country did.",
+   "emphasis": [
+    "own"
+   ],
+   "framing": "close-up",
+   "image_prompt": "extreme close-up, the same face older and bruised behind cell bars, a single tear of light on his cheek",
+   "motion": "the light dims, camera holds"
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Witold_Pilecki"
+ ]
+}

@@ -243,6 +243,7 @@ def build_prompt(subject: str, style: str, settings: Settings, avoid: list[str],
     if settings.taste:
         from . import taste
         words = min(max(words, taste.WORDS_MIN), taste.WORDS_MAX)
+        n_scenes = min(max(round(settings.target_seconds / taste.SHOT_TARGET), taste.SHOTS_MIN), taste.SHOTS_MAX)
     system = (
         "You are a top YouTube Shorts scriptwriter and editor. You write fast, factual, highly "
         "re-watchable vertical videos. You reply with a single JSON object and nothing else."
@@ -357,7 +358,7 @@ def normalize(data: dict, subject: str, style: str, language: str) -> Script:
                             motion=str(s.get("motion") or "").strip()))
     if not scenes:
         raise ValueError("script has no narration")
-    limit = 20 if style == "chat" else 12
+    limit = 20 if style == "chat" else 40  # TASTE.md v2 §6: 30-40 shots of about 3 s
     while len(scenes) > limit:  # merge the shortest same-speaker neighbours to keep cuts watchable
         pairs = [k for k in range(len(scenes) - 1) if scenes[k].speaker == scenes[k + 1].speaker]
         if not pairs:

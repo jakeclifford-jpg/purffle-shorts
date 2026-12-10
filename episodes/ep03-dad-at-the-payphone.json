@@ -1,0 +1,344 @@
+{
+ "topic": "Gary Plauché, the father who shot his son's kidnapper at Baton Rouge airport, 1984",
+ "title": "The Dad at the Payphone",
+ "hook_text": "The dad at the payphone",
+ "style": "story",
+ "category": "education",
+ "description": "In 1984 a father waited at an airport payphone for the man who took his son. The cameras were rolling. What would you have done?",
+ "hashtags": [
+  "truestory",
+  "history",
+  "shorts"
+ ],
+ "tags": [
+  "gary plauche",
+  "true story",
+  "jody plauche",
+  "1984"
+ ],
+ "characters": {
+  "gary": "a broad 38-year-old Louisiana dad with a thick dark moustache, black baseball cap, aviator sunglasses, tan windbreaker",
+  "jody": "a skinny 11-year-old boy with a brown bowl haircut, big sad eyes, striped T-shirt",
+  "doucet": "a lean 25-year-old man with a feathered blond mullet, tight karate-instructor smile, white gi or plain shirt"
+ },
+ "scenes": [
+  {
+   "narration": "A man in a baseball cap and sunglasses waits at an airport payphone.",
+   "emphasis": [
+    "payphone"
+   ],
+   "framing": "close-up",
+   "image_prompt": "low angle close-up, the moustached dad in cap and sunglasses gripping a payphone receiver, airport fluorescent glare, night windows behind",
+   "motion": "he grips the receiver tighter, slow push-in on his sunglasses reflecting the arrivals gate",
+   "character": "gary"
+  },
+  {
+   "narration": "His back is to the TV cameras.",
+   "emphasis": [
+    "cameras"
+   ],
+   "framing": "wide",
+   "image_prompt": "over the shoulder of a 1980s news cameraman, the tiny dad at a row of payphones far across the terminal, harsh lights",
+   "motion": "the cameraman adjusts focus, camera pans from the lens to the dad's back"
+  },
+  {
+   "narration": "He's waiting for one man.",
+   "emphasis": [
+    "one"
+   ],
+   "framing": "close-up",
+   "image_prompt": "extreme close-up of the dad's eye behind tinted sunglasses, glancing sideways, a reflected arrivals door glowing",
+   "motion": "his eye flicks toward the door, slow push-in",
+   "character": "gary"
+  },
+  {
+   "narration": "A month earlier, his eleven-year-old son Jody disappears.",
+   "emphasis": [
+    "disappears"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, an empty boy's bedroom with a karate belt hanging on the bedpost, cold blue night light from the window",
+   "motion": "curtain stirs, slow pull-back from the karate belt"
+  },
+  {
+   "narration": "He's with someone the whole family trusts.",
+   "emphasis": [
+    "trusts"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, a smiling karate instructor with a blond mullet resting a hand on the boy's shoulder in a sunny dojo",
+   "motion": "the instructor's smile widens, camera drifts in on the hand on the shoulder",
+   "character": "doucet"
+  },
+  {
+   "narration": "Jeff Doucet. His karate teacher.",
+   "emphasis": [
+    "teacher"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up portrait, the karate instructor with a blond mullet and too-wide smile, dojo light shafts behind",
+   "motion": "the smile holds a beat too long, slow push-in",
+   "character": "doucet"
+  },
+  {
+   "narration": "Doucet takes the boy halfway across the country, to a motel in California.",
+   "emphasis": [
+    "California"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide establishing shot, a lonely roadside motel sign glowing pink against a dark California sky, palm silhouettes",
+   "motion": "the vacancy sign flickers, slow crane down to a single lit room"
+  },
+  {
+   "narration": "For two weeks, nobody can find them.",
+   "emphasis": [
+    "nobody"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, the dad pinning a missing poster of the boy to a telephone pole, rain and streetlight",
+   "motion": "he smooths the poster, camera pans to the boy's photo",
+   "character": "gary"
+  },
+  {
+   "narration": "Then Doucet slips up.",
+   "emphasis": [
+    "slips"
+   ],
+   "framing": "close-up",
+   "image_prompt": "extreme close-up of a motel room phone on a bedside table, a small hand reaching for it, lamp glow",
+   "motion": "the hand lifts the receiver, push-in on the dial"
+  },
+  {
+   "narration": "He lets Jody call his mom.",
+   "emphasis": [
+    "mom"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, the boy on the motel bed whispering into the phone, the instructor's shadow in the doorway",
+   "motion": "the boy curls the phone cord, the shadow shifts, slow push-in",
+   "character": "jody"
+  },
+  {
+   "narration": "That call leads police straight to the motel.",
+   "emphasis": [
+    "police"
+   ],
+   "framing": "wide",
+   "image_prompt": "low angle, police officers bursting through a motel door, flashlights cutting through the dark room",
+   "motion": "the door slams open toward camera, flashlight beams sweep"
+  },
+  {
+   "narration": "Jody comes home. And his parents learn the truth.",
+   "emphasis": [
+    "truth"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, the boy hugging his mother in a doorway, the dad behind them, warm porch light",
+   "motion": "the mother pulls him close, camera pushes in on the dad's face",
+   "character": "gary"
+  },
+  {
+   "narration": "The teacher had been abusing him for at least a year.",
+   "emphasis": [
+    "year"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up of the dad's face frozen in shock in a dim kitchen, a cold cup of coffee in front of him",
+   "motion": "his jaw tightens, very slow push-in",
+   "character": "gary"
+  },
+  {
+   "narration": "Gary tells reporters he feels helpless.",
+   "emphasis": [
+    "helpless"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, the dad on his front lawn facing a reporter's microphone, TV camera light on his tired face",
+   "motion": "he looks down, camera drifts sideways past the microphone",
+   "character": "gary"
+  },
+  {
+   "narration": "Doucet is flown back to Louisiana to stand trial.",
+   "emphasis": [
+    "trial"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide shot, a small passenger plane landing on a dark runway, runway lights streaking, Louisiana night haze",
+   "motion": "the plane touches down, camera pans with it"
+  },
+  {
+   "narration": "And someone at a TV station tells Gary exactly when he lands.",
+   "emphasis": [
+    "exactly"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up of a hand sliding a folded note across a cluttered 1980s newsroom desk, desk lamp glow",
+   "motion": "the note slides toward camera, rack focus to the dad's hand taking it"
+  },
+  {
+   "narration": "Nine thirty at night.",
+   "emphasis": [
+    "night"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide establishing shot, a 1980s airport terminal at night, glass doors glowing, a few figures waiting",
+   "motion": "the doors slide open, slow crane down"
+  },
+  {
+   "narration": "Doucet walks out in handcuffs, surrounded by police.",
+   "emphasis": [
+    "handcuffs"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, the blond instructor in handcuffs flanked by police officers walking toward camera, camera flashes popping",
+   "motion": "they walk toward the lens, flashes burst",
+   "character": "doucet"
+  },
+  {
+   "narration": "The cameras are rolling.",
+   "emphasis": [
+    "rolling"
+   ],
+   "framing": "close-up",
+   "image_prompt": "extreme close-up of a TV camera's red recording light, the terminal blurred behind",
+   "motion": "the red light blinks, push-in"
+  },
+  {
+   "narration": "He walks right past the payphones.",
+   "emphasis": [
+    "past"
+   ],
+   "framing": "wide",
+   "image_prompt": "high overhead shot, the handcuffed man and officers passing a row of payphones where the dad stands with his back turned",
+   "motion": "the group moves across frame, camera tracks overhead"
+  },
+  {
+   "narration": "Gary turns around.",
+   "emphasis": [
+    "turns"
+   ],
+   "framing": "close-up",
+   "image_prompt": "low angle close-up, the dad turning from the payphone, sunglasses catching the terminal lights, jaw set",
+   "motion": "he spins toward camera, fast push-in",
+   "character": "gary"
+  },
+  {
+   "narration": "One shot. Close range.",
+   "emphasis": [
+    "One"
+   ],
+   "framing": "mid",
+   "image_prompt": "framed through the glass doors, a bright flash lighting the terminal, figures recoiling, no blood shown",
+   "motion": "the flash blooms and fades, camera shakes once and settles"
+  },
+  {
+   "narration": "An officer grabs him and wrestles the gun away.",
+   "emphasis": [
+    "gun"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, a police officer gripping the dad's arm against the payphones, the cap knocked askew",
+   "motion": "the officer pulls his arm down, camera pushes in on the struggle",
+   "character": "gary"
+  },
+  {
+   "narration": "The officer knows him. \"Gary, why? Why, Gary?\"",
+   "emphasis": [
+    "why"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, a stunned police officer's face inches from the dad's, fluorescent light overhead",
+   "motion": "the officer's mouth trembles, slow rack focus to the dad"
+  },
+  {
+   "narration": "Doucet dies the next day.",
+   "emphasis": [
+    "dies"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide shot, an empty hospital corridor at dawn, one door closed, cold blue light",
+   "motion": "the corridor light flickers off, slow pull-back"
+  },
+  {
+   "narration": "Gary is charged with murder.",
+   "emphasis": [
+    "murder"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, the dad in a plain shirt being led into a courthouse, reporters crowding with microphones",
+   "motion": "he climbs the steps, camera cranes up the courthouse columns",
+   "character": "gary"
+  },
+  {
+   "narration": "He says, \"If somebody did it to your kid, you'd do it too.\"",
+   "emphasis": [
+    "kid"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, the dad speaking calmly to a reporter, tired eyes, courthouse steps behind",
+   "motion": "he looks straight into the lens, slow push-in",
+   "character": "gary"
+  },
+  {
+   "narration": "The judge rules prison would help no one.",
+   "emphasis": [
+    "no"
+   ],
+   "framing": "mid",
+   "image_prompt": "low angle, an old judge at a wooden bench lowering his gavel, window light shafts through the courtroom",
+   "motion": "the gavel comes down, dust drifts in the light"
+  },
+  {
+   "narration": "Probation. No prison time.",
+   "emphasis": [
+    "Probation"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide shot, the dad walking out of the courthouse into bright daylight, the boy running to meet him",
+   "motion": "the boy runs into frame, camera cranes down",
+   "character": "gary"
+  },
+  {
+   "narration": "Jody grows up to become a counsellor for abuse survivors.",
+   "emphasis": [
+    "counsellor"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, the boy grown into a gentle bearded man listening to someone in a warm counselling room",
+   "motion": "he leans forward to listen, camera drifts in",
+   "character": "jody"
+  },
+  {
+   "narration": "He writes a book about his story. Its title: \"Why, Gary, Why?\"",
+   "emphasis": [
+    "why"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, a hardback book being set on a table, the grown son's hand resting on the cover, warm lamp light",
+   "motion": "the hand taps the cover, slow push-in"
+  },
+  {
+   "narration": "Forty years later, he answers that question.",
+   "emphasis": [
+    "answers"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, the grown son at a microphone, eyes wet but smiling, soft studio light",
+   "motion": "he takes a breath, slow push-in",
+   "character": "jody"
+  },
+  {
+   "narration": "He calls his father the greatest dad of all time.",
+   "emphasis": [
+    "greatest"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide shot, the dad in his cap and sunglasses at the payphone, now bathed in warm sunset light through the terminal glass",
+   "motion": "he hangs up the receiver and turns toward the light, camera pulls back",
+   "character": "gary"
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Gary_Plauch%C3%A9"
+ ]
+}

@@ -243,11 +243,19 @@ def finishing_filter(settings: Settings) -> str:
     """TASTE.md finishing pass on the picture (captions are drawn after it, at the full frame rate): footage on
     twos (12 fps), very slight softening, posterize to ~14 levels per channel, light paper grain."""
     from . import taste
-    step = 256 / taste.POSTERIZE_LEVELS
-    q = f"trunc(val/{step:.3f})*{step:.3f}+{step / 2:.3f}"
-    return (f"fps={taste.FOOTAGE_FPS},gblur=sigma={taste.SOFTEN_SIGMA},format=rgb24,"
-            f"lutrgb=r='{q}':g='{q}':b='{q}',noise=alls={taste.GRAIN}:allf=u,"
-            f"fps={settings.fps},format=yuv420p")
+    parts = []
+    if taste.FOOTAGE_FPS < settings.fps:
+        parts.append(f"fps={taste.FOOTAGE_FPS}")
+    if taste.SOFTEN_SIGMA > 0:
+        parts.append(f"gblur=sigma={taste.SOFTEN_SIGMA}")
+    if taste.POSTERIZE_LEVELS:
+        step = 256 / taste.POSTERIZE_LEVELS
+        q = f"trunc(val/{step:.3f})*{step:.3f}+{step / 2:.3f}"
+        parts.append(f"format=rgb24,lutrgb=r='{q}':g='{q}':b='{q}'")
+    if taste.GRAIN:
+        parts.append(f"noise=alls={taste.GRAIN}:allf=u")
+    parts += [f"fps={settings.fps}", "format=yuv420p"]
+    return ",".join(parts)
 
 
 def compose(settings: Settings, segments: list[Path], lengths: list[float], voice: Path, total: float,

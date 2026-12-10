@@ -176,7 +176,8 @@ CAPTION_STYLES = {
     "storybook": CapStyle(fill="#FFC21A", active="#FFC21A", stroke="#141414", stroke_ratio=0.12, active_scale=1.06,
                           emphasis=None, font="sans"),
     # TASTE.md §7: warm yellow, black outline ~9% of the font, soft drop shadow, no glow; only the key word pops
-    "taste": CapStyle(fill="#F5C518", active=None, stroke="#151515", stroke_ratio=0.09, shadow=True,
+    "taste": CapStyle(fill=taste.CAPTION_FILL, active=None, stroke=taste.CAPTION_STROKE,
+                      stroke_ratio=taste.CAPTION_STROKE_RATIO, shadow=True,
                       active_scale=1.0, pop=False, emphasis=None, font="sans"),
 }
 _DIGIT = re.compile(r"\d")
@@ -190,7 +191,7 @@ def is_emphasised(word: str, keys: set[str] | frozenset[str]) -> bool:
 SPEAKER_B = {"active": "#4FC3F7", "box": "#0EA5E9", "tag": "#4FC3F7"}
 SPEAKER_A_TAG = "#FFE11A"
 POP_SCALES = (0.78, 1.07)
-CENTER_Y = {"upper": 0.30, "center": 0.56, "lower": 0.68, "taste": 0.65}
+CENTER_Y = {"upper": 0.30, "center": 0.56, "lower": 0.68, "taste": taste.CAPTION_Y}
 
 
 def _rgba(hex_color: str, alpha: int = 255) -> tuple[int, int, int, int]:
@@ -382,7 +383,7 @@ class PillowCaptions:
             add(blank.name, chunk.start)
             states = range(len(words)) if self.style.active or self.style.spoken else [None]
             pj = next((j for j, w in enumerate(words) if self.pop_words is not None
-                       and is_emphasised(w, self.pop_words)), None) if states == [None] else None
+                       and is_emphasised(w, self.pop_words)), None) if states == [None] and taste.EMPHASIS_POP else None
             if pj is not None:  # TASTE.md: the key word pops 100→110→100% over ~0.15 s, nothing else moves
                 t_pop = max(chunk.words[pj].start, t)
                 n += 1

@@ -421,8 +421,12 @@ class Studio:
                 # AI images cost money or are rate-limited: the extra shots of a scene reuse its picture with a
                 # new camera move instead of asking for another one.
                 ai_first = bool(s.visual_sources) and s.visual_sources[0] in AI_SOURCES
-                # TASTE.md: never reuse an image in one Short, so every shot gets its own picture
-                wanted = [st for st in shots if st.part == 0 or not ai_first or s.taste]
+                # TASTE.md: never reuse an image in one Short, so with an AI source every shot gets its own
+                # picture. Local or stock libraries can't invent one, so a split scene keeps its own image
+                # (a random leftover would put the wrong picture under the narration).
+                local_first = s.visual_sources[:1] == ["local"]
+                wanted = [st for st in shots if st.part == 0 or (s.taste and ai_first)
+                          or (not ai_first and not (s.taste and local_first))]
                 jobs = [(script.scenes[st.index].search_query, script.scenes[st.index].image_prompt,
                          st.duration + T) for st in wanted]
                 # split layout: the footage fills the top half, so search for the shape of that half

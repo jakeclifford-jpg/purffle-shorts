@@ -466,7 +466,7 @@ def cmd_prompts(args, s: Settings) -> int:
     script = Script.from_dict(json.loads(Path(args.script).read_text(encoding="utf-8")))
     palette = taste.pick_palette(script.topic, args.palette or s.taste_palette)
     check = taste.check_script([sc.narration for sc in script.scenes])
-    out = {"topic": script.topic, "palette": palette, "palette_colours": taste.PALETTES[palette],
+    out = {"topic": script.topic, "palette": palette, "palette_colours": taste.PALETTES.get(palette, {}),
            "negative": taste.NEGATIVE, "style_refs": s.style_refs, "script_ok": check.ok,
            "script_problems": check.problems,
            "shots": [{"scene": i, "narration": sc.narration, "image_prompt": taste.image_prompt(sc.image_prompt, palette),
