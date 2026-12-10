@@ -46,6 +46,7 @@ FOOTAGE_FPS = 12          # §5 animate on twos; captions stay at the output fra
 
 # §6 Pacing
 SHOT_MIN, SHOT_TARGET, SHOT_MAX = 2.5, 3.5, 4.0
+SHOTS_MIN, SHOTS_MAX = 14, 18
 HARD_LIMIT = 4.5          # never hold one image longer than this
 
 # §7 Captions
