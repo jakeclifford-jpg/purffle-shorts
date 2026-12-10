@@ -12,8 +12,10 @@ work and the approval gate.
   or one Short would go over 260.
 
 ## Each day
-1. **Pick the story.** Take the top unused pick from the story gate's shortlist (`stories` CLI) that passes
-   the family-friendly check. Log it in `episodes/USED.md` so it's never made twice.
+1. **Pick the story.** Take the top unused pick Jake chose from the latest shortlist
+   (`/mnt/project-files/tiny-histories/story-gate/shortlist-NN.md`), or refill the queue with
+   `purffle-shorts stories --count 8 --queue` (the story gate on PR 1 rejects anything not family-friendly; it needs
+   an LLM key and Wikipedia access). Log it in `episodes/USED.md` so it's never made twice.
 2. **Script.** 200–280 words, 30–36 scenes, hook split over 2–3 short shots, ending on a payoff line.
    `taste.check_script()` must return no problems. Save it as `episodes/epNN-<slug>.json`.
 3. **Voice and timing.** ElevenLabs v4 Callum, one take, then faster-whisper scene timing (`timing.json`).
