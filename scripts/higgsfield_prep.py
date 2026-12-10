@@ -39,10 +39,11 @@ def main():
                       "a hint of wry amusement",
             "dialogue": [{"voice_id": CALLUM, "voice_type": "preset", "text": text}]}}], "chars": []}
         for i, (k, desc) in enumerate(d["characters"].items()):
-            req["chars"].append({"index": i, "name": k, "params": {**IMG, "medias": refs(STYLE_REFS), "prompt": (
+            req["chars"].append({"index": i, "params": {**IMG, "medias": refs(STYLE_REFS), "prompt": (
                 f"{STYLE}. Character sheet of one person: {desc}. Full body front view and a large head-and-shoulders "
                 "close-up side by side, neutral pose, plain warm grey background. Only this one person, no animals, "
                 f"no other people. {AVOID}")}})
+        req["names"] = list(d["characters"])
         json.dump(req, open("req.json", "w"))
         return
     sheets = json.load(open(a.sheets))
