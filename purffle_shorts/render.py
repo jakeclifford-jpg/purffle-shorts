@@ -85,8 +85,10 @@ def prepare_segment(item: MediaItem, seconds: float, idx: int, settings: Setting
 
     if item.kind == "image" and item.path:
         if settings.ken_burns:
-            z = random.choice(["in", "out", "pan"])
-            zoom = {"in": f"min(1+0.16*on/{frames},1.16)", "out": f"1.16-0.16*on/{frames}", "pan": "1.12"}[z]
+            z = "slow" if settings.taste else random.choice(["in", "out", "pan"])
+            # TASTE.md: static camera or a very slow push-in, nothing else
+            zoom = {"in": f"min(1+0.16*on/{frames},1.16)", "out": f"1.16-0.16*on/{frames}", "pan": "1.12",
+                    "slow": f"min(1+0.05*on/{frames},1.05)"}[z]
             x = "(iw-iw/zoom)*on/" + str(frames) if z == "pan" else "iw/2-(iw/zoom/2)"
             y = "ih/2-(ih/zoom/2)"
             vf = (f"scale={2 * W}:{2 * H}:force_original_aspect_ratio=increase,crop={2 * W}:{2 * H},"
@@ -237,6 +239,17 @@ def mix_audio(settings: Settings, voice: Path, total: float, music: Path | None,
     return out
 
 
+def finishing_filter(settings: Settings) -> str:
+    """TASTE.md finishing pass on the picture (captions are drawn after it, at the full frame rate): footage on
+    twos (12 fps), very slight softening, posterize to ~14 levels per channel, light paper grain."""
+    from . import taste
+    step = 256 / taste.POSTERIZE_LEVELS
+    q = f"trunc(val/{step:.3f})*{step:.3f}+{step / 2:.3f}"
+    return (f"fps={taste.FOOTAGE_FPS},gblur=sigma={taste.SOFTEN_SIGMA},format=rgb24,"
+            f"lutrgb=r='{q}':g='{q}':b='{q}',noise=alls={taste.GRAIN}:allf=u,"
+            f"fps={settings.fps},format=yuv420p")
+
+
 def compose(settings: Settings, segments: list[Path], lengths: list[float], voice: Path, total: float,
             plan: OverlayPlan, out: Path, work: Path, music: Path | None, joins: list[bool] | None = None,
             progress: Callable[[float], None] | None = None, effects: Path | None = None,
@@ -294,6 +307,9 @@ def compose(settings: Settings, segments: list[Path], lengths: list[float], voic
         f.append(f"[{bg_i}:v]settb=AVTB,setpts=PTS-STARTPTS,fps={F},format=yuv420p[bg]")
         f.append(f"[{last}][bg]vstack=inputs=2,setsar=1[split]")
         last = "split"
+    if settings.taste:
+        f.append(f"[{last}]{finishing_filter(settings)}[fin]")
+        last = "fin"
 
     def overlay(src_label: str, expr: str, name: str):
         # Blend in the output's own pixel format: with format=auto ffmpeg converts every full frame to another
@@ -332,7 +348,8 @@ def compose(settings: Settings, segments: list[Path], lengths: list[float], voic
             still(png, u)
             f.append(f"[{idx}:v]format=yuva420p,fade=t=in:st=0:d=0.15:alpha=1,"
                      f"fade=t=out:st={max(0.0, u - 0.3):.3f}:d=0.3:alpha=1[hook]")
-            overlay("hook", f"x=(W-w)/2:y={y}:eof_action=pass", "vhook")
+            hx = "(W-w)/2" if plan.hook_x is None else str(plan.hook_x)
+            overlay("hook", f"x={hx}:y={y}:eof_action=pass", "vhook")
             idx += 1
         if plan.watermark:
             png, y = plan.watermark

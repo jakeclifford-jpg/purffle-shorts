@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import logging
 import logging.handlers
 import os
@@ -457,6 +458,30 @@ def cmd_stats(args, s: Settings) -> int:
     return 0
 
 
+def cmd_prompts(args, s: Settings) -> int:
+    """TASTE.md shot list for an external image/video generator: one palette, a style-locked image prompt and a
+    motion prompt per scene, plus the script checks from §9."""
+    from . import taste
+    from .script import Script
+    script = Script.from_dict(json.loads(Path(args.script).read_text(encoding="utf-8")))
+    palette = taste.pick_palette(script.topic, args.palette or s.taste_palette)
+    check = taste.check_script([sc.narration for sc in script.scenes])
+    out = {"topic": script.topic, "palette": palette, "palette_colours": taste.PALETTES[palette],
+           "negative": taste.NEGATIVE, "style_refs": s.style_refs, "script_ok": check.ok,
+           "script_problems": check.problems,
+           "shots": [{"scene": i, "narration": sc.narration, "image_prompt": taste.image_prompt(sc.image_prompt, palette),
+                      "motion_prompt": taste.motion_prompt(sc.motion)} for i, sc in enumerate(script.scenes)]}
+    text = json.dumps(out, indent=2, ensure_ascii=False)
+    if args.out:
+        Path(args.out).write_text(text + "\n", encoding="utf-8")
+        print(f"{len(out['shots'])} shots, palette {palette} -> {args.out}")
+    else:
+        print(text)
+    for prob in check.problems:
+        print(f"! {prob}", file=sys.stderr)
+    return 0
+
+
 def cmd_mcp(args, s: Settings) -> int:
     from .mcp_server import Server
     Server(s).serve()
@@ -519,6 +544,13 @@ def build_parser() -> argparse.ArgumentParser:
     stt.add_argument("--env-file")
     stt.add_argument("-v", "--verbose", action="store_true")
     stt.set_defaults(func=cmd_stats)
+
+    pr = sub.add_parser("prompts", help="TASTE.md shot list (image + motion prompts) for a script JSON")
+    pr.add_argument("--script", required=True, help="script JSON")
+    pr.add_argument("--palette", choices=["sea", "court", "field"], help="override the palette pick")
+    pr.add_argument("--out", help="write the shot list here instead of printing it")
+    pr.add_argument("--env-file")
+    pr.set_defaults(func=cmd_prompts)
 
     mc = sub.add_parser("mcp", help="run as an MCP server (stdio) for Claude Desktop, Claude Code, Cursor...")
     mc.add_argument("--env-file")

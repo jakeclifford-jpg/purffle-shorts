@@ -23,6 +23,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, features
 
 from . import ffmpeg
+from . import taste
 from .config import Settings
 from .timing import NO_SPACE_LANGS, Chunk
 from .utils import download, emphasis_key, http
@@ -174,6 +175,9 @@ CAPTION_STYLES = {
     # all-yellow words with a dark outline, no box, sentence case (pair with CAPTION_UPPERCASE=false)
     "storybook": CapStyle(fill="#FFC21A", active="#FFC21A", stroke="#141414", stroke_ratio=0.12, active_scale=1.06,
                           emphasis=None, font="sans"),
+    # TASTE.md §7: warm yellow, black outline ~9% of the font, soft drop shadow, no glow; only the key word pops
+    "taste": CapStyle(fill="#F5C518", active=None, stroke="#151515", stroke_ratio=0.09, shadow=True,
+                      active_scale=1.0, pop=False, emphasis=None, font="sans"),
 }
 _DIGIT = re.compile(r"\d")
 
@@ -186,7 +190,7 @@ def is_emphasised(word: str, keys: set[str] | frozenset[str]) -> bool:
 SPEAKER_B = {"active": "#4FC3F7", "box": "#0EA5E9", "tag": "#4FC3F7"}
 SPEAKER_A_TAG = "#FFE11A"
 POP_SCALES = (0.78, 1.07)
-CENTER_Y = {"upper": 0.30, "center": 0.56, "lower": 0.68}
+CENTER_Y = {"upper": 0.30, "center": 0.56, "lower": 0.68, "taste": 0.65}
 
 
 def _rgba(hex_color: str, alpha: int = 255) -> tuple[int, int, int, int]:
@@ -222,8 +226,10 @@ def display_word(text: str, uppercase: bool) -> str:
 # ------------------------------------------------------------------------------------------ Pillow captions
 class PillowCaptions:
     def __init__(self, settings: Settings, style: CapStyle, font_path: Path | None,
-                 labels: dict[str, str] | None = None, emphasis: set[str] | None = None):
+                 labels: dict[str, str] | None = None, emphasis: set[str] | None = None,
+                 pop_words: set[str] | None = None):
         self.s, self.style = settings, style
+        self.pop_words = frozenset(pop_words) if pop_words else None  # key words that pop 100→110→100%
         # None = no highlighting at all; an empty set still highlights numbers
         self.emphasis = None if emphasis is None or not style.emphasis else frozenset(emphasis)
         self.font_path = str(font_path) if font_path else None
@@ -232,7 +238,8 @@ class PillowCaptions:
         cy = CENTER_Y.get(settings.caption_position, CENTER_Y["center"])
         self.band_y = int(self.H * cy - self.band_h / 2)
         default = 0.098 if style.font == "anton" else 0.078
-        self.base = settings.caption_fontsize or int(settings.unit * default)
+        self.base = settings.caption_fontsize or (int(self.H * taste.CAPTION_SIZE) if settings.taste
+                                                  else int(settings.unit * default))
         self.max_w = int(self.W * 0.84)
         self.joiner = "" if settings.language.split("-")[0] in NO_SPACE_LANGS else " "
         self.labels = labels or {}   # speaker -> name tag (dialogue)
@@ -270,7 +277,7 @@ class PillowCaptions:
         return size
 
     def render(self, words: list[str], active: int | None, size: int, scale: float = 1.0,
-               speaker: str = "A") -> Image.Image:
+               speaker: str = "A", pop: tuple[int, float] | None = None) -> Image.Image:
         st = self._styles.get(speaker, self.style)
         size = max(10, int(size * scale))
         font, sw, space, widths, lines = self._layout(words, size)
@@ -296,9 +303,13 @@ class PillowCaptions:
                 word, w = words[i], widths[i]
                 is_active = active is not None and i == active
                 f, s_w = (big, big_sw) if is_active else (font, sw)
+                popped = pop is not None and i == pop[0] and pop[1] != 1.0
+                if popped:  # the key word, scaled about its own slot
+                    f = load_font(self.font_path, int(size * pop[1]))
+                    s_w = int(round(f.size * st.stroke_ratio))
                 if is_active and st.box:
                     s_w = 0  # a boxed word reads cleaner without an outline
-                wx = x + (w - f.getlength(word)) / 2 if is_active else x + sw / 2
+                wx = x + (w - f.getlength(word)) / 2 if (is_active or popped) else x + sw / 2
                 color = st.fill
                 if is_active and st.active:
                     color = st.active
@@ -362,7 +373,7 @@ class PillowCaptions:
                 entries.append((name, until - t))
                 t = until
 
-        jobs: list[tuple[str, list[str], int | None, int, float, str]] = []
+        jobs: list[tuple] = []
         for ci, chunk in enumerate(chunks):
             words = [display_word(w.text, self.s.caption_uppercase) for w in chunk.words]
             if not any(words):
@@ -370,6 +381,25 @@ class PillowCaptions:
             size = self.fit_size(words)
             add(blank.name, chunk.start)
             states = range(len(words)) if self.style.active or self.style.spoken else [None]
+            pj = next((j for j, w in enumerate(words) if self.pop_words is not None
+                       and is_emphasised(w, self.pop_words)), None) if states == [None] else None
+            if pj is not None:  # TASTE.md: the key word pops 100→110→100% over ~0.15 s, nothing else moves
+                t_pop = max(chunk.words[pj].start, t)
+                n += 1
+                name = f"c{ci:04d}_w{n:05d}.png"
+                jobs.append((name, words, None, size, 1.0, chunk.speaker))
+                add(name, t_pop)
+                step = 0.15 / len(taste.EMPHASIS_POP)
+                for sc in taste.EMPHASIS_POP:
+                    n += 1
+                    name = f"c{ci:04d}_kp{n:05d}.png"
+                    jobs.append((name, words, None, size, 1.0, chunk.speaker, (pj, sc)))
+                    add(name, min(t + step, chunk.end))
+                n += 1
+                name = f"c{ci:04d}_w{n:05d}.png"
+                jobs.append((name, words, None, size, 1.0, chunk.speaker))
+                add(name, chunk.end)
+                continue
             for k in states:
                 if k is None:
                     end = chunk.end
@@ -389,8 +419,8 @@ class PillowCaptions:
         add(blank.name, total)
 
         def draw(job) -> None:
-            name, words, k, size, sc, speaker = job
-            self.render(words, k, size, sc, speaker).save(out_dir / name, compress_level=1)
+            name, words, k, size, sc, speaker, *pop = job
+            self.render(words, k, size, sc, speaker, pop[0] if pop else None).save(out_dir / name, compress_level=1)
 
         _parallel(draw, jobs, progress)
         if not entries:
@@ -446,6 +476,11 @@ def _text_box(settings: Settings, font_path: Path | None, text: str, *, size_rat
 
 def hook_png(settings: Settings, font_path: Path | None, text: str, dest: Path,
              y_ratio: float = 0.15, max_lines: int = 3) -> tuple[Path, int]:
+    if settings.taste:  # TASTE.md §7: a small title, white with a black outline, no box
+        img = _text_box(settings, font_path, text, size_ratio=taste.TITLE_SIZE, fill="#FFFFFF", box=None,
+                        box_alpha=0, max_lines=2, uppercase=False)
+        img.save(dest)
+        return dest, int(settings.height * 0.05)
     boxed = getattr(settings, "hook_box", True)
     img = _text_box(settings, font_path, text, size_ratio=0.075 if boxed else 0.085, fill="#FFFFFF",
                     box="#000000" if boxed else None, box_alpha=175, max_lines=max_lines)
@@ -937,6 +972,7 @@ class OverlayPlan:
     captions_y: int = 0
     hook: tuple[Path, int] | None = None       # (png, y)
     hook_until: float = 0.0
+    hook_x: int | None = None                  # None = centred
     watermark: tuple[Path, int] | None = None
     cta: tuple[Path, int] | None = None
     cta_from: float = 0.0
@@ -958,6 +994,7 @@ def build_overlays(settings: Settings, chunks: list[Chunk], total: float, hook_t
     shown until ``card_until`` in place of the hook title (pass captions that start after it).
     emphasis: key words (see utils.emphasis_key) drawn in the style's emphasis colour, as are numbers.
     emoji: (start, end, emoji) shown above the captions. progress: fraction of caption images drawn (0..1)."""
+    pop_words = set(emphasis or ())
     emphasis = (set(emphasis or ()) if settings.caption_emphasis else None)
     emoji_plan = emoji_pops(settings, emoji, total, work / "emoji") if emoji and settings.caption_emoji else None
     style = CAPTION_STYLES.get(settings.caption_style, CAPTION_STYLES["bold"])
@@ -966,6 +1003,8 @@ def build_overlays(settings: Settings, chunks: list[Chunk], total: float, hook_t
     font_path, family = resolve_font(settings, style.font)
     card = card if card and card_until > 0 else None
     hook_until = min(2.8, total * 0.4) if settings.hook_overlay and hook_text and not card else 0.0
+    if settings.taste and hook_until:
+        hook_until = min(hook_until, taste.TITLE_SECONDS)
     cta_text = settings.end_cta.strip()
     cta_from = max(total - 2.6, total * 0.6) if cta_text else 0.0
     hook_y = 0.09 if chat else 0.15
@@ -1000,13 +1039,16 @@ def build_overlays(settings: Settings, chunks: list[Chunk], total: float, hook_t
     plan = OverlayPlan("pillow", chat=chat_plan, card=card_plan, card_until=card_until if card_plan else 0.0,
                        emoji=emoji_plan)
     if chunks:
-        caps = PillowCaptions(settings, style, font_path, labels, emphasis)
+        caps = PillowCaptions(settings, style, font_path, labels, emphasis,
+                              pop_words=pop_words if settings.taste else None)
         plan.captions, plan.captions_y = caps.build(chunks, total, work / "captions", progress), caps.band_y
     ui_font, _ = resolve_font(settings, "anton" if settings.caption_uppercase else "sans")
     if hook_until:
         plan.hook = hook_png(settings, ui_font, hook_text, work / "hook.png", y_ratio=hook_y,
                              max_lines=2 if chat else 3)
         plan.hook_until = hook_until
+        if settings.taste:
+            plan.hook_x = int(settings.width * 0.06)
     if settings.watermark_text:
         plan.watermark = watermark_png(settings, ui_font, settings.watermark_text, work / "watermark.png")
     if cta_text:

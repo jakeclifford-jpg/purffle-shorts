@@ -132,6 +132,7 @@ class Scene:
     speaker: str = "A"
     emphasis: list[str] = field(default_factory=list)  # words of the narration highlighted on screen
     emoji: str = ""                                    # one emoji popped in above the captions
+    motion: str = ""                                   # one small action for image-to-video (TASTE.md §5)
 
 
 @dataclass
@@ -175,7 +176,8 @@ class Script:
         known = {f.name for f in fields(cls)}
         scene_keys = {f.name for f in fields(Scene)}
         d = {k: v for k, v in dict(d).items() if k in known}
-        d["scenes"] = [Scene(**{k: v for k, v in s.items() if k in scene_keys}) for s in d.get("scenes", [])]
+        d["scenes"] = [Scene(**{"search_query": s.get("image_prompt") or s.get("narration", ""),
+                                **{k: v for k, v in s.items() if k in scene_keys}}) for s in d.get("scenes", [])]
         return cls(**d)
 
 
@@ -221,10 +223,26 @@ def _format_rules(style: str) -> str:
     return "- speaker is always \"A\" (one narrator). cast: [\"Narrator\"].\n"
 
 
+def _ending_rule(settings: Settings) -> str:
+    if settings.taste:
+        return "- The last scene lands on a punchline or twist, not a summary. No call to action."
+    return "- The last scene lands the payoff, then a short call to action (max 8 words), e.g. asking viewers to comment or follow."
+
+
+def _taste_rules(settings: Settings) -> str:
+    if not settings.taste:
+        return ""
+    from . import taste
+    return taste.SCRIPT_RULES + "\n"
+
+
 def build_prompt(subject: str, style: str, settings: Settings, avoid: list[str], context: str = "",
                  insights: str = "", keywords: str = "") -> tuple[str, str]:
     lang = LANGUAGES.get(settings.language, settings.language)
     words, n_scenes = scene_plan(style, settings.target_seconds)
+    if settings.taste:
+        from . import taste
+        words = min(max(words, taste.WORDS_MIN), taste.WORDS_MAX)
     system = (
         "You are a top YouTube Shorts scriptwriter and editor. You write fast, factual, highly "
         "re-watchable vertical videos. You reply with a single JSON object and nothing else."
@@ -247,7 +265,7 @@ Language: {lang} for narration, title, hook_text, cast and description. search_q
 - Total narration about {words} words (~{settings.target_seconds} seconds spoken), split into about {n_scenes} scenes.
 {_format_rules(style)}- Scene 1 is the hook: a bold claim or question that stops the scroll in under 2 seconds. Never "In this video", never a greeting.
 - Every line earns its place: concrete details, numbers, names. Only well-established facts; no made-up statistics.
-- The last scene lands the payoff, then a short call to action (max 8 words), e.g. asking viewers to comment or follow.
+{_ending_rule(settings)}
 - Narration is spoken by a voice: no emojis, hashtags, labels, brackets or stage directions.
 - search_query: 1-4 English words describing concrete, filmable stock footage for that scene (e.g. "octopus underwater", "old library books"). No abstract words.
 - image_prompt: one vivid English sentence for an AI image of that scene, no text or letters in the image.
@@ -258,6 +276,7 @@ Language: {lang} for narration, title, hook_text, cast and description. search_q
 - description: 2-3 sentences plus one question that invites comments. No hashtags.
 - hashtags: 3-5 relevant hashtags. tags: 8-15 search keywords.
 - category: one of {", ".join(CATEGORIES)}.
+{_taste_rules(settings)}
 
 Return JSON with keys: topic, title, hook_text, cast, scenes (array of {{speaker, narration, search_query, image_prompt, emphasis, emoji}}), description, hashtags, tags, category."""
     return system, user
@@ -334,7 +353,8 @@ def normalize(data: dict, subject: str, style: str, language: str) -> Script:
         scenes.append(Scene(narration=narration, search_query=truncate_words(query, 60),
                             image_prompt=str(s.get("image_prompt") or query).strip(),
                             speaker=_speaker(s.get("speaker")) if multi else "A",
-                            emphasis=_emphasis(s.get("emphasis"), narration), emoji=one_emoji(s.get("emoji"))))
+                            emphasis=_emphasis(s.get("emphasis"), narration), emoji=one_emoji(s.get("emoji")),
+                            motion=str(s.get("motion") or "").strip()))
     if not scenes:
         raise ValueError("script has no narration")
     limit = 20 if style == "chat" else 12

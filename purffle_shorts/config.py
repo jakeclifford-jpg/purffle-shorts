@@ -160,6 +160,9 @@ class Settings:
     progress_bar: bool = True
     hook_overlay: bool = True
     hook_box: bool = True             # dark box behind the hook title; false = outlined text only
+    taste: bool = False               # TASTE.md house style (on via TASTE=true, the .env default)
+    taste_palette: str = "auto"       # auto|sea|court|field: one palette per Short
+    style_refs: str = "style-refs/crops"  # reference images for image models that accept them
     watermark: str = ""               # blank = channel name; "none" = off
     end_cta: str = "Follow for more!"
     caption_style: str = "bold"       # bold|boxed|neon|clean|karaoke|minimal
@@ -335,6 +338,9 @@ class Settings:
             progress_bar=_bool(_env("PROGRESS_BAR", "true")),
             hook_overlay=_bool(_env("HOOK_OVERLAY", "true")),
             hook_box=_bool(_env("HOOK_BOX", "true")),
+            taste=_bool(_env("TASTE", "true")),
+            taste_palette=_env("TASTE_PALETTE", "auto").lower(),
+            style_refs=_env("STYLE_REFS", d.style_refs),
             watermark=_env("WATERMARK"),
             end_cta=os.getenv("END_CTA", d.end_cta).strip(),  # set END_CTA= (empty) to disable
             caption_style=_env("CAPTION_STYLE", d.caption_style).lower(),
@@ -399,7 +405,26 @@ class Settings:
             raise ConfigError(f"BACKGROUND_LAYOUT={s.background_layout!r}: choose full or split")
         if s.script_review not in ("off", "score", "rewrite"):
             s.script_review = {"false": "off", "no": "off", "0": "off", "true": "rewrite"}.get(s.script_review, "rewrite")
-        return s
+        return apply_taste(s) if s.taste else s
+
+
+def apply_taste(s: Settings) -> Settings:
+    """TASTE.md wins over other settings: house look, captions and pacing (see purffle_shorts/taste.py)."""
+    from . import taste
+    s.visual_style = taste.STYLE_BLOCK
+    s.max_shot_seconds = taste.SHOT_MAX if not s.max_shot_seconds else min(s.max_shot_seconds, taste.SHOT_MAX)
+    if s.transition not in ("none", "fade"):
+        s.transition = "none"            # hard cuts; at most one simple fade
+    s.caption_style = "taste"
+    s.caption_position = "taste"
+    s.caption_uppercase = False
+    s.caption_emoji = False
+    s.caption_max_words = min(max(1, s.caption_max_words), 3)
+    s.progress_bar = False
+    s.hook_box = False
+    s.ken_burns = True                   # a slow push-in on stills; no other camera moves
+    s.color_grade = "none"               # never boost saturation or contrast
+    return s
 
 
 def load_env(env_file: str | None = None) -> None:

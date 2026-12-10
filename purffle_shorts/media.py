@@ -274,6 +274,7 @@ class Visuals:
         if settings.offline:
             self.sources = ["local"]
         self.credits: set[str] = set()
+        self.palette = ""   # TASTE.md: one palette for the whole Short (set by for_scenes from the topic)
 
     # -- search per source (cached per query) --
     def _search(self, source: str, query: str) -> list[MediaItem]:
@@ -354,7 +355,11 @@ class Visuals:
 
     def _ai(self, source: str, prompt: str, dest_dir: Path, idx: int) -> MediaItem | None:
         s = self.s
-        full = f"{prompt}. {s.visual_style}. No text, no letters, no watermark."
+        if s.taste:  # TASTE.md: fixed style block + the Short's palette + a short scene block + the avoid list
+            from . import taste
+            full = taste.image_prompt(prompt, self.palette or taste.pick_palette(prompt, s.taste_palette))
+        else:
+            full = f"{prompt}. {s.visual_style}. No text, no letters, no watermark."
         dest = dest_dir / f"scene{idx:02d}_ai.png"
         try:
             if source in ("openai-images", "ai", "dalle", "gpt-image") and s.openai_api_key:
@@ -417,6 +422,9 @@ class Visuals:
         """jobs: [(search_query, image_prompt, seconds_needed)] -> one MediaItem per scene. ``progress`` gets
         the fraction of scenes that have their footage."""
         dest_dir.mkdir(parents=True, exist_ok=True)
+        if self.s.taste and not self.palette:
+            from . import taste
+            self.palette = taste.pick_palette(topic, self.s.taste_palette)
         workers = 2 if any(s in ("openai-images", "ai", "pollinations") for s in self.sources) else 6
         with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
             futs = [ex.submit(self.for_scene, i, q, p, topic, need, dest_dir) for i, (q, p, need) in enumerate(jobs)]
