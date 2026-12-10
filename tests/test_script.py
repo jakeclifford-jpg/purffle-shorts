@@ -44,7 +44,7 @@ def test_normalize_cleans_everything():
 def test_normalize_merges_too_many_scenes():
     data = {"scenes": [{"narration": f"Sentence {i}.", "search_query": "q", "image_prompt": "p"} for i in range(20)]}
     s = normalize(data, "x", "facts", "en")
-    assert len(s.scenes) == 18  # TASTE.md allows up to 18 shots
+    assert len(s.scenes) == 20  # TASTE.md v2 allows up to 40 shots
     assert s.narration.count("Sentence") == 20
 
 

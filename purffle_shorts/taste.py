@@ -11,20 +11,18 @@ import zlib
 from dataclasses import dataclass
 
 # §2 Fixed style block: the start of EVERY image prompt, word for word.
-STYLE_BLOCK = ("flat 2D hand-drawn editorial illustration, flat colour fills, bold black ink outlines, "
-               "simple fine-line hatching for shadows only, coral-pink skin, limited muted palette of 4-6 colours, "
-               "simple shapes, minimal detail, plain or softly blurred background, subtle risograph paper grain, "
-               "vertical 9:16 composition")
+STYLE_BLOCK = ("a frame from a modern hand-drawn 2D animated series: caricatured cel-shaded characters, confident "
+               "black ink outlines, fine ink line texture in hair, beards, fur and fabric, flat colour with one hard "
+               "shadow tone, coral-pink skin, set in a softly painted background with real lighting (light shafts, "
+               "haze, rim light, gentle depth blur), vertical 9:16")
 
-# §2 Negative prompt, always on.
-NEGATIVE = ("3D, render, glossy, shiny, specular highlights, rim light, dramatic lighting, golden hour glow, "
-            "lens flare, soft gradients, airbrushed, smooth shading, painterly, digital painting, anime, manga, "
-            "comic book cover, hyperdetailed, highly detailed, intricate, realistic textures, photorealistic, "
-            "depth of field bokeh, cinematic, epic, busy background, crowd, text, watermark")
+# §2 Avoid list, always on. Lighting, rim light and depth of field are allowed in v2.
+NEGATIVE = ("3D, CGI, glossy plastic, photorealistic, realistic skin, anime, manga, chibi, smooth airbrushed "
+            "gradients, text, watermark, extra fingers")
 
 # §2 Banned words: stripped from every scene block. Longest first so phrases go before their parts.
-BANNED = sorted(["masterpiece", "detailed", "ultra", "4K", "8K", "cinematic", "epic", "dramatic lighting",
-                 "sunset", "golden hour", "vibrant", "stunning", "trending", "comic book style", "anime style"],
+BANNED = sorted(["masterpiece", "ultra", "4K", "8K", "trending", "stunning", "hyperdetailed",
+                 "anime style"],
                 key=len, reverse=True)
 _BANNED_RE = re.compile(r"\b(?:" + "|".join(re.escape(w) for w in BANNED) + r")\b", re.IGNORECASE)
 
@@ -39,34 +37,35 @@ PALETTES: dict[str, dict[str, str]] = {
 SKIN = "coral/salmon pink skin (#F08A7A to #F4A08F)"
 
 # §5 Motion template: one small action, static camera or a very slow push-in.
-MOTION_TEMPLATE = ("subtle movement only: {action}, static camera or very slow push-in, keep the flat 2D style, "
-                   "no morphing, no new objects, no camera shake")
-DEFAULT_ACTION = "blinks slowly"
-FOOTAGE_FPS = 12          # §5 animate on twos; captions stay at the output frame rate
+MOTION_TEMPLATE = ("2D hand-drawn animation, keep the exact art style and colours: {action}, the camera keeps "
+                   "moving (push-in, crane or pan), dust, hair and cloth move naturally, no morphing, no new characters")
+DEFAULT_ACTION = "the character reacts and looks around"
+FOOTAGE_FPS = 24          # §5 every shot is a smooth video clip; no frame-rate drop
 
 # §6 Pacing
-SHOT_MIN, SHOT_TARGET, SHOT_MAX = 2.5, 3.5, 4.0
-SHOTS_MIN, SHOTS_MAX = 14, 18
+SHOT_MIN, SHOT_TARGET, SHOT_MAX = 1.0, 3.0, 4.0
+HOOK_SHOT_MAX = 2.0       # cut every 1-2 s in the first 5 s
+SHOTS_MIN, SHOTS_MAX = 30, 40
 HARD_LIMIT = 4.5          # never hold one image longer than this
 
-# §7 Captions
-CAPTION_FILL = "#F5C518"
+# §7 Captions (measured from the blueprint Shorts)
+CAPTION_FILL = "#F1B844"
 CAPTION_STROKE = "#151515"
-CAPTION_STROKE_RATIO = 0.09   # outline ≈ 8-10% of font height
-CAPTION_SIZE = 0.064          # ≈ 6-7% of video height
-CAPTION_Y = 0.65              # centre of the caption line, 62-68% down
-EMPHASIS_POP = (1.05, 1.10, 1.05)   # 100 → 110 → 100% over ~0.15 s
-TITLE_SECONDS = 2.0
-TITLE_SIZE = 0.045            # of the short side: a small top-left title
+CAPTION_STROKE_RATIO = 0.07
+CAPTION_SIZE = 0.04           # ≈ 4% of video height
+CAPTION_Y = 0.79              # centre of the caption line, ~79% down
+EMPHASIS_POP: tuple[float, ...] = ()   # v2: no word pop
+TITLE_SECONDS = 0.0           # v2: no title card
+TITLE_SIZE = 0.045
 
-# §8 Finishing pass
-GRAIN = 7                 # ffmpeg noise strength ≈ 6-10% opacity grain
-POSTERIZE_LEVELS = 14     # 12-16 levels per channel
-SOFTEN_SIGMA = 0.6        # very slight softening, never sharpen
+# §8 Finishing pass: light grain only
+GRAIN = 4
+POSTERIZE_LEVELS = 0      # 0 = off
+SOFTEN_SIGMA = 0.0        # 0 = off
 
 # §9 Script
-WORDS_MIN, WORDS_MAX = 110, 140
-SCENE_WORDS_MAX = 20
+WORDS_MIN, WORDS_MAX = 200, 280
+SCENE_WORDS_MAX = 30
 
 
 def clean_scene(text: str, max_words: int = SCENE_WORDS_MAX) -> str:
@@ -82,6 +81,8 @@ def pick_palette(topic: str, choice: str = "auto") -> str:
     choice = (choice or "auto").strip().lower()
     if choice in PALETTES:
         return choice
+    if choice in ("auto", "none", ""):
+        return ""                # v2: each scene keeps its own light
     low = (topic or "").lower()
     if any(w in low for w in ("sea", "ocean", "ship", "boat", "harbour", "harbor", "island", "flood", "river")):
         return "sea"
@@ -101,7 +102,8 @@ def palette_text(name: str) -> str:
 
 def image_prompt(scene: str, palette: str) -> str:
     """Full prompt for one shot: fixed style block, palette, scene block, then the always-on avoid list."""
-    return f"{STYLE_BLOCK}. {palette_text(palette)}. Scene: {clean_scene(scene)}. Avoid: {NEGATIVE}."
+    colours = f" {palette_text(palette)}." if palette in PALETTES else ""
+    return f"{STYLE_BLOCK}.{colours} Scene: {clean_scene(scene)}. Avoid: {NEGATIVE}."
 
 
 def motion_prompt(action: str = "") -> str:
@@ -123,8 +125,8 @@ def check_script(narrations: list[str]) -> Check:
         probs.append(f"{words} words (want {WORDS_MIN}-{WORDS_MAX})")
     first = narrations[0] if narrations else ""
     first_line = re.split(r"(?<=[.!?…])\s", first.strip())[0] if first else ""
-    if len(first_line.split()) > 9:   # ≈ 2 s at narration pace
-        probs.append("hook line is longer than about 2 seconds")
+    if len(first_line.split()) > 16:  # the hook line must land in about 5 s
+        probs.append("hook line is longer than about 5 seconds")
     if first.lower().startswith("did you know"):
         probs.append('hook starts with "Did you know"')
     if any(re.search(r"\b(like and subscribe|subscribe)\b", n, re.I) for n in narrations):
@@ -132,11 +134,13 @@ def check_script(narrations: list[str]) -> Check:
     return Check(not probs, probs)
 
 
-SCRIPT_RULES = f"""House style (TASTE.md):
-- The first line is the hook: a surprising fact or question, under 2 seconds (at most 9 words). Never "Did you know".
-- {WORDS_MIN}-{WORDS_MAX} words in total. Short sentences, one idea per sentence.
-- End on a punchline or twist, not a summary. No "like and subscribe".
-- image_prompt: ONE subject, ONE small action, ONE simple setting, 12-20 words, at most 2 characters, framed
-  mid-shot or close-up with the face big. Vary framing scene to scene (close-up, mid, wide). No crowds, no
-  lighting or quality words (never: {", ".join(BANNED)}).
+SCRIPT_RULES = f"""House style (TASTE.md v2):
+- Open mid-action: the first line states the most exciting moment as it happens, in present tense
+  (e.g. "He jumps onto a stranger's yacht and smashes his shoulder into the door."). Never "Did you know".
+- {WORDS_MIN}-{WORDS_MAX} words in total. Short punchy sentences, one beat per sentence.
+- End on a twist or payoff line, not a summary. No "like and subscribe".
+- image_prompt: start with the shot type (extreme close-up, low angle, high overhead, over the shoulder, POV,
+  wide establishing, framed through bars or a doorway), then one subject, one action and the light. 15-30 words,
+  at most 3 characters. Never use the same shot type twice in a row. The first 3 scenes are 1-2 s action beats.
+- motion: the character's action plus a camera move (push-in, pull-back, crane, pan, rush at the lens).
 - emphasis: exactly one key word from the scene's narration."""

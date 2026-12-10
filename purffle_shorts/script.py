@@ -358,7 +358,7 @@ def normalize(data: dict, subject: str, style: str, language: str) -> Script:
                             motion=str(s.get("motion") or "").strip()))
     if not scenes:
         raise ValueError("script has no narration")
-    limit = 20 if style == "chat" else 18  # TASTE.md §6: 14-18 shots of 2.5-4 s
+    limit = 20 if style == "chat" else 40  # TASTE.md v2 §6: 30-40 shots of about 3 s
     while len(scenes) > limit:  # merge the shortest same-speaker neighbours to keep cuts watchable
         pairs = [k for k in range(len(scenes) - 1) if scenes[k].speaker == scenes[k + 1].speaker]
         if not pairs:

@@ -1,106 +1,107 @@
-# TASTE.md: visual rules for every Short
+# TASTE.md: visual rules for every Short (v2)
 
 > **For Claude Code:** these rules are the standard for this repo. Apply them by updating the image prompt
 > builder, the negative prompt, the image-to-video motion prompts, the caption renderer and the edit timing.
 > When a rule conflicts with existing code, the rule wins. After changing anything, render one test Short and
 > check it against the QA checklist at the bottom before calling the job done.
+>
+> **v2 (2026-12-10):** rebuilt from Jake's three blueprint Shorts (grizzly / maggots, yacht dad, gold digger).
+> The target is 80–90% as good as those. v1 asked for flat, still, plain-background frames, and that came out flat.
+> The blueprint is a fully animated, cinematic 2D series look, so where v1 and v2 disagree, v2 wins.
+> Measured from the files: 80–119 s long, 24 fps, 95–100% of frames change (nothing is ever a still), and
+> shots average about 3 s.
 
 ## 1. The look in one line
-Flat, hand-drawn editorial cartoon. Simple shapes, flat colour, black ink lines, a little print grain.
-It should look like one illustrator drew it by hand, never like polished AI art.
+A modern hand-drawn 2D animated series: caricatured cel-shaded characters with confident ink lines,
+set in painted, lit worlds (light shafts, haze, soft background blur), shot like a film.
+It should feel like a studio animated it, never like a slideshow of AI pictures.
 
-## 2. Image prompt
+## 2. Image prompt (the first frame of every clip)
 
-### Fixed style block (paste at the start of EVERY image prompt, word for word)
+### Fixed style block (start of EVERY image prompt)
 ```
-flat 2D hand-drawn editorial illustration, flat colour fills, bold black ink outlines,
-simple fine-line hatching for shadows only, coral-pink skin, limited muted palette of 4-6 colours,
-simple shapes, minimal detail, plain or softly blurred background, subtle risograph paper grain,
-vertical 9:16 composition
-```
-
-### Scene block (the only part that changes per shot)
-One subject, one action, one simple setting. Max 12–20 words.
-Good: `a 1930s Australian army major with a thick moustache, glaring, arms crossed, plain wheat field behind him`
-Bad: `a group of soldiers with machine guns in a dramatic sunset with hundreds of emus, tents and a windmill`
-
-### Negative prompt / "avoid" (always on)
-```
-3D, render, glossy, shiny, specular highlights, rim light, dramatic lighting, golden hour glow, lens flare,
-soft gradients, airbrushed, smooth shading, painterly, digital painting, anime, manga, comic book cover,
-hyperdetailed, highly detailed, intricate, realistic textures, photorealistic, depth of field bokeh,
-cinematic, epic, busy background, crowd, text, watermark
+a frame from a modern hand-drawn 2D animated series: caricatured cel-shaded characters, confident black ink
+outlines, fine ink line texture in hair, beards, fur and fabric, flat colour with one hard shadow tone,
+coral-pink skin, set in a softly painted background with real lighting (light shafts, haze, rim light,
+gentle depth blur), vertical 9:16
 ```
 
-### Banned words, never put these in a prompt
-`masterpiece`, `detailed`, `ultra`, `4K`, `8K`, `cinematic`, `epic`, `dramatic lighting`, `sunset`, `golden hour`,
-`vibrant`, `stunning`, `trending`, `comic book style`, `anime style`.
+### Scene block (changes per shot)
+Name the **shot type** first, then one subject, one action and the light. Use 15–30 words.
+Good: `low angle, a furious emu charging straight at the camera through tall wheat, dust flying at the lens, dusk light shafts`
+Bad: `an emu in a field`
+
+### Avoid (always on)
+```
+3D, CGI, glossy plastic, photorealistic, realistic skin, anime, manga, chibi, smooth airbrushed gradients,
+text, watermark, extra fingers
+```
+Lighting, rim light, depth of field and golden hour are **allowed**, because the blueprint uses all of them.
 
 ### Model settings
-- Always pass the style reference images (`/style-refs/`) at high strength. The reference does the styling, not the prompt.
-- Use the lowest "stylize/aesthetic/quality boost" setting the model allows. Turn off any "enhance prompt" or "magic prompt" option.
-- Use the saved character reference for any recurring character so the face stays the same.
+- Always pass the style references (`/style-refs/`, at least 3) as image references.
+- Use the saved character reference for every recurring character so faces stay the same.
 
-## 3. Colour
-- Each Short picks ONE palette at the start and every shot uses it. 4–6 colours max.
-- Skin is always coral/salmon pink (#F08A7A to #F4A08F range), never realistic or orange-tan.
-- Backgrounds are cool or muted (dusty navy, slate blue, sage, off-white, pale ochre) so the coral skin pops.
-- **No sunsets, no orange-red skies, no glowing suns** unless the script literally needs one, and then once at most.
-- Starter palettes (pick one per Short):
-  - **Sea:** navy #22305A, cream #EDE4D3, black #151515, coral #F08A7A, muted teal #4E7C7A
-  - **Court:** dusty blue #8FA6C8, butter yellow #F2D04B, white #F4F1EA, coral #F4A08F, black #151515
-  - **Field:** pale ochre #D9C08A, sage #8FA58A, off-white #EFE9DC, coral #F08A7A, black #151515
+## 3. Colour and light
+- Light each scene like a film: dusk pinks and oranges, night blues with warm practical lights, sunlit
+  interiors with window shafts. Each scene keeps its own light, and the whole Short doesn't need one palette.
+- Skin is always coral/salmon pink to sunburnt red. Dark clothing and hair make big black shapes for contrast.
+- Saturated but not neon. Big value contrast (dark masses against lit backgrounds) is what reads as premium.
 
-## 4. Composition
-- One clear subject per shot, framed mid-shot or close-up. Faces big and readable on a phone.
-- Max 2 characters in frame. Crowds are suggested with simple shapes or silhouettes, never drawn in detail.
-- Leave empty space in the lower-middle third for captions; no faces or key action there.
-- Vary framing every shot: close-up → mid → wide → close-up. Never two identical framings in a row.
-- Never reuse the same image twice in one Short.
+## 4. Shot design
+- Use cinematic angles and vary them every shot: extreme close-up of eyes or mouth, high overhead,
+  low hero angle, over the shoulder, POV (something pointed at the camera), wide establishing shot with a tiny
+  figure, and foreground framing through bars, nets, door frames or wheat.
+- One clear subject per shot, at most 3 characters. Faces are big and readable on a phone.
+- Keep the bottom 25% fairly calm for captions.
+- Never reuse a shot.
 
-## 5. Motion (image-to-video)
-### Motion prompt template
+## 5. Motion (every shot is a video clip)
+- **Every shot moves.** No stills, Ken Burns or slideshow. Image-to-video on every shot, kept at 24 fps.
+- Every clip has character action **and** camera motion: a push-in, pull-out, crane up or down, pan, or
+  something rushing at the lens.
+- Motion prompt template:
 ```
-subtle movement only: [ONE small action, e.g. "slowly raises fist" / "eyes glance left" / "blinks"],
-static camera or very slow push-in, keep the flat 2D style, no morphing, no new objects, no camera shake
+2D hand-drawn animation, keep the exact art style and colours: [character action],
+[camera move], [secondary motion: dust, hair, cloth, light flicker], no morphing, no new characters
 ```
-- One small action per clip. No running, no fighting, no big camera moves; that's where the style breaks.
-- **Drop the final edit to 12fps (animating on twos)** so it feels hand-drawn, not AI-smooth. Captions stay at 30fps.
-- If a clip warps faces or adds detail/shading, regenerate it or fall back to a slow push-in on the still.
+- If a clip warps a face, changes the style or goes 3D, regenerate it.
 
-## 6. Pacing
-- New shot every **2.5–4 seconds**. Never hold one image longer than 4.5 seconds.
-- A 50-second Short needs about **14–18 different shots**.
-- First shot must be on screen within 0.3s and be the strongest image in the video.
-- Hard cuts by default. At most one simple transition (quick fade or paper-texture wipe) per Short.
+## 6. Hook and pacing
+- **Second 0 is mid-action.** The first shot is the most exciting moment of the story: action toward camera
+  (a jump, a charge, a punch, an attack) or a big camera move (crane or pan) on a striking image. Never a
+  calm establishing shot or a portrait standing still.
+- The first line says the event as it happens, in present tense ("He jumps onto a stranger's yacht and smashes his
+  shoulder into the door. Over and over."). Then reveal why.
+- In the hook, cut every **1–2 s** (3–4 shots in the first 5 s). After that, shots run about **2.5–4 s**.
+- Length is **80–120 s**, about 30–40 shots (Jake approved longer Shorts as long as quality holds).
+- Hard cuts only.
 
 ## 7. Captions
-- 1–3 words at a time, synced to the voice using word timestamps.
-- Font: a heavy rounded sans (Montserrat ExtraBold / Black or similar). Sentence case, not all caps.
-- Fill: warm yellow #F5C518. Outline: black, about 8–10% of font height. Soft drop shadow, no glow.
-- Size: about **6–7% of video height** (smaller than now). Keep it to one line where possible, two lines max.
-- Position: centre, **around 62–68% down the frame**, below faces.
-- Optional emphasis: one key word per sentence can pop with a quick scale of 100→110→100% over 0.15s. Nothing else animates.
-- Title card (if used): small, top-left, same font, white with black outline, on screen for 2 seconds max.
+- 1–3 words at a time, one line, synced to word timestamps.
+- Font: heavy geometric sans (Poppins / Montserrat ExtraBold). **Sentence case, mostly lowercase.**
+- Fill: warm golden yellow **#F1B844**. Thin dark outline plus a soft drop shadow, no glow, no box.
+- Size: about **4% of video height** (x-height around 55 px at 1080×1920).
+- Position: centred, **about 79% down the frame**.
+- No title card and no word pop.
 
-## 8. Finishing pass (apply to every frame of the final edit)
-- Light paper/risograph grain overlay, about 6–10% opacity.
-- Slight colour reduction (posterize to around 12–16 levels per channel) to kill any smooth AI gradients.
-- Very slight softening (no sharpening). Never boost saturation or contrast.
+## 8. Finishing pass
+- Light film grain only. No posterizing, no frame-rate drop, no softening.
+- Never boost saturation. Keep the original 24 fps animation.
 
-## 9. Story & script
-- Hook in the first line (under 2 seconds), stated as a surprising fact or question. No "Did you know".
-- 110–140 words for a ~50s Short. Short sentences. One idea per sentence.
-- End on a punchline or twist, not a summary. No "like and subscribe" in the script.
+## 9. Story and script
+- True stories with a person in danger, a scandal or a reversal. Present tense, short punchy sentences.
+- Hook in the first line, mid-action. No "Did you know".
+- About **200–280 words** for an 80–120 s Short.
+- End on a twist or a payoff line, not a summary. No "like and subscribe".
 
 ## 10. QA checklist: reject and regenerate if ANY is true
-- [ ] Any shot looks glossy, 3D, painterly, anime or "AI-polished"
-- [ ] Visible soft gradients, rim light, lens flare or glowing sun
-- [ ] Skin isn't coral pink, or palette changes between shots
-- [ ] More than 2 detailed characters in a shot, or a busy background
-- [ ] Any shot held longer than 4.5s, or fewer than 12 shots in a 50s Short
-- [ ] Captions cover a face, sit above the middle, or run to 3 lines
-- [ ] Faces change between shots for the same character
-- [ ] Motion warps faces, adds detail, or looks smooth/floaty instead of 12fps
+- [ ] Any shot is a still, or a clip barely moves
+- [ ] The first 2 seconds aren't action or a big camera move
+- [ ] Any shot looks 3D, glossy, photoreal or anime
+- [ ] Skin isn't coral or sunburnt, or a character's face changes between shots
+- [ ] Two shots in a row use the same angle
+- [ ] Captions aren't yellow sentence case near 79% down, or run to 2 lines
+- [ ] Clips warp faces or add new characters
 
 Only post a Short that passes every line.
