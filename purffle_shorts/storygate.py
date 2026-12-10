@@ -81,7 +81,7 @@ ANCHORS = """Calibration from the channel owner (his blueprint Shorts; aim for 8
 - DULL (hook 4, stakes 3, ending 2, arc 3): The Boston Molasses Flood, 1919. A strange disaster that just
   happens to people: nobody to root for, nobody acts, no reveal, no ending line.
 How these Shorts tell it: present tense; short, hard sentences; the protagonist is "he" or "she" until a late
-name reveal; 1-2 lines of real dialogue; a time jump back ("26 days earlier,") after the cold open; 60-90
+name reveal; 1-2 lines of real dialogue; a time jump back ("26 days earlier,") after the cold open; 80-120
 seconds."""
 
 PITCH_SCHEMA = {
@@ -169,7 +169,7 @@ class Candidate:
 # --- 1. Scout -------------------------------------------------------------------------------------------
 
 def scout_prompt(count: int, avoid: list[str], niche: str = NICHE) -> tuple[str, str]:
-    system = ("You are a story scout for a YouTube Shorts channel of true stories told as 60-90 second cartoons. "
+    system = ("You are a story scout for a YouTube Shorts channel of true stories told as 80-120 second cartoons. "
               "You only pitch stories that really happened and are documented by sources you could name. You "
               "reply with a single JSON object and nothing else.")
     avoid_txt = "\n".join(f"- {a}" for a in avoid[:80]) or "- (nothing yet)"
@@ -185,7 +185,7 @@ For each pitch give:
 - title: the YouTube title, max 60 characters, built like "The most dangerous man is a dad"
 - hook: the first spoken line(s), max 20 words, present tense, mid-action at the story's most dramatic moment
   (or a jaw-dropping contradiction). Never a question, a date or "Did you know"
-- summary: the story in 6-10 short sentences, with real names, places, years and numbers
+- summary: the story in 8-14 short sentences (the finished script runs 200-280 words), with real names, places, years and numbers
 - reveal: the mid-story turn that flips what we thought
 - twist: the final spoken line: a callback to the hook or title, a payoff reaching into today, or a mirrored line
 - wikipedia_title: the exact English Wikipedia article title, or "" if there is none
