@@ -23,11 +23,18 @@ import re
 from dataclasses import asdict, dataclass, field
 from urllib.parse import quote
 
+from .taste import unsafe_hits
 from .utils import http
 
 log = logging.getLogger("purffle")
 
-NICHE = "dramatic, shocking, very human true stories from history and real life"
+NICHE = "dramatic, very human, family-friendly true stories from history and real life"
+
+FAMILY_RULE = ("Family-friendly only, so every video can be monetised: no sexual abuse, no murder or killing as "
+               "the core event, no suicide, torture, gore, genocide, drugs, or weapons aimed at people. Danger, "
+               "rescues, survival, cons, heists, hoaxes, rivalries, feuds, animals, inventions and absurd true "
+               "events are all fine. If the story only works because of a death or a crime against a child, "
+               "it is out.")
 PASS_MARK = 75          # weighted critic score out of 100
 BEATS_MIN, BEATS_MAX = 14, 30
 SOURCE_CHARS = 12000    # how much source text the fact-checker sees per pitch
@@ -49,13 +56,15 @@ STORY_RUBRIC = {
                      "walked away from him.')? A summary or a moral scores 0-3."),
     "arc": (0.15, "Does it escalate, and is there at least one mid-story reveal that flips what we thought ('But how "
                   "did the woman on the phone know? She was one of them.')? One event that just happens scores 0-3."),
-    "visuals": (0.15, "Is it full of dramatic, drawable moments (a leap, a gun to a face, a bear attack, a door "
+    "visuals": (0.15, "Is it full of dramatic, drawable moments (a leap, a chase, a door kicked open, a door "
                       "that never opens) with a small recurring cast who each have a distinct look? Abstract "
                       "ideas, maps, documents and crowds with no faces score low."),
     "surprise": (0.05, "Would a normal viewer say 'that really happened?'"),
 }
 
 GATE_RULES = [
+    "Family-friendly: rejected if the keyword filter (taste.unsafe_hits) flags the pitch, or the critic judges it "
+    "unsafe for monetisation.",
     "Fact-check: no claim may be contradicted by the sources; the hook and ending claims must be supported.",
     "Fact-check: sourcing score at least 6/10, and at least one source page must be found and read.",
     f"Visuals: at least {BEATS_MIN} beats and a visuals score of at least 6/10.",
@@ -65,7 +74,9 @@ GATE_RULES = [
 ]
 
 # Calibration anchors: the owner's blueprint Shorts (studied from their stills and captions) and his verdicts.
-ANCHORS = """Calibration from the channel owner (his blueprint Shorts; aim for 80-90% as good as these):
+ANCHORS = """Calibration from the channel owner (his blueprint Shorts; aim for 80-90% as good as these).
+The first two are anchors for STRUCTURE only: their topics (a kidnapping, a mauling) would now fail the
+family-friendly rule, and so did the owner's approved ep03 (a father shooting his son's abuser) and ep04 (Auschwitz).
 - GOOD (hook 10, stakes 10, ending 10, arc 9): "The most dangerous man is a dad". Opens mid-action: "He jumps
   onto a stranger's yacht and smashes his shoulder into the door. Over and over." Then the stakes ("...he's not
   walking off this boat alive"), then "26 days earlier," a 14-year-old girl gets into a stranger's car. Her dad
@@ -140,11 +151,13 @@ CRITIC_SCHEMA = {
         "rubric": {"type": "object", "properties": {k: {"type": "integer"} for k in STORY_RUBRIC},
                    "required": list(STORY_RUBRIC), "additionalProperties": False},
         "no_agency": {"type": "boolean"},
+        "family_friendly": {"type": "boolean"},
+        "family_note": {"type": "string"},
         "weak_beats": {"type": "array", "items": {"type": "integer"}},
         "better_hook": {"type": "string"},
         "verdict": {"type": "string"},
     },
-    "required": ["rubric", "no_agency", "weak_beats", "better_hook", "verdict"],
+    "required": ["rubric", "no_agency", "family_friendly", "family_note", "weak_beats", "better_hook", "verdict"],
     "additionalProperties": False,
 }
 
@@ -183,7 +196,10 @@ def scout_prompt(count: int, avoid: list[str], niche: str = NICHE) -> tuple[str,
 What wins on this channel: a story about a person we feel for, with life-or-death, love or money stakes; a
 cold open on its most dramatic physical moment; escalation with at least one reveal that flips the story; and
 an ending line that hits like a punch. Any era is fine, including recent news stories, as long as it is
-documented. Violence is fine when it drives the story; a disaster with nobody acting is not.
+documented. A disaster with nobody acting is not a story.
+{FAMILY_RULE}
+Great family-friendly shapes: a con artist and his mark, an impossible escape or rescue, a feud between rivals,
+a hoax that fooled a nation, an underdog who beats the experts, a heist with no one hurt.
 {ANCHORS}
 
 For each pitch give:
@@ -320,7 +336,8 @@ viral Shorts, 10 is nearly impossible.
 
 {ANCHORS}
 
-Also give: no_agency (true if nobody in the story acts or chooses; things just happen to people), weak_beats (numbers of beats that
+Also give: family_friendly (false if it breaks this rule: {FAMILY_RULE}) and family_note (one short reason, or
+""), no_agency (true if nobody in the story acts or chooses; things just happen to people), weak_beats (numbers of beats that
 can't be drawn as one simple subject, or are padding), better_hook (a stronger cold open, max 20 words, present tense,
 mid-action, or "" if the hook is already great), verdict (one plain sentence a busy channel owner can read).
 
@@ -358,6 +375,12 @@ def judge(cand: Candidate) -> Candidate:
     rubric = cr.get("rubric") or {}
     cand.score = weighted_score(rubric) if rubric else 0
     why = []
+    hits = family_hits(cand)
+    if hits:
+        cand.passed, cand.reasons = False, ["Not family-friendly (flagged words: " + ", ".join(hits) + ")."]
+        return cand
+    if cr.get("family_friendly") is False:
+        why.append("Not family-friendly: " + (cr.get("family_note") or "the critic judged it unsafe for monetisation."))
     if fc.get("error") or not cand.sources:
         why.append("No source page found, so nothing could be checked.")
     bad = [c for c in fc.get("claims") or [] if c.get("status") == "contradicted"]
@@ -392,11 +415,21 @@ def judge(cand: Candidate) -> Candidate:
     return cand
 
 
+def family_hits(cand: Candidate) -> list[str]:
+    """Keyword pre-filter on what the video would say (title, hook, story, reveal, ending)."""
+    return unsafe_hits(" ".join([cand.title, cand.hook, cand.summary, cand.reveal, cand.twist]))
+
+
 def run_gate(llm, count: int, avoid: list[str], lang: str = "en", niche: str = NICHE,
              fetch_wiki=wikipedia_text, fetch_url=None, pitches: list[Candidate] | None = None) -> list[Candidate]:
     """Scout (unless pitches are given), research, fact-check, critique and judge. Best first."""
     cands = pitches if pitches is not None else scout(llm, count, avoid, niche)
     for c in cands:
+        if family_hits(c):  # don't spend research or LLM calls on a pitch that can't be posted
+            c.critic = {"verdict": "Skipped: fails the family-friendly rule."}
+            judge(c)
+            log.info("Story gate: FAIL (not family-friendly) %s", c.title)
+            continue
         source = research(c, lang, fetch_wiki, fetch_url)
         try:
             c.fact_check = fact_check(llm, c, source)

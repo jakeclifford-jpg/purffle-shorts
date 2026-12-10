@@ -13,7 +13,7 @@ def _pitch(title="The Great Emu War", beats=16):
 GOOD_FACTS = {"claims": [{"claim": "Two Lewis guns were used.", "status": "supported", "note": "ok"}],
               "hook_supported": True, "twist_supported": True, "sourcing": 9, "corrections": []}
 GOOD_CRITIC = {"rubric": {"hook": 9, "stakes": 8, "ending": 8, "arc": 9, "visuals": 9, "surprise": 8},
-               "no_agency": False, "weak_beats": [], "better_hook": "", "verdict": "Great."}
+               "no_agency": False, "family_friendly": True, "family_note": "", "weak_beats": [], "better_hook": "", "verdict": "Great."}
 
 
 class FakeLLM:
@@ -75,3 +75,18 @@ def test_report_and_notes_and_load(tmp_path):
     p = tmp_path / "p.json"
     p.write_text(json.dumps({"pitches": [_pitch()]}))
     assert sg.load_pitches(str(p))[0].wikipedia_title == "Emu War"
+
+
+def test_family_keyword_filter_skips_llm():
+    p = _pitch("The Dad at the Payphone")
+    p["summary"] = "His karate teacher had been abusing him; the dad shot him at the airport."
+    llm = FakeLLM([p])
+    c = sg.run_gate(llm, 1, [], fetch_wiki=wiki)[0]
+    assert not c.passed and "family-friendly" in c.reasons[0] and "abusing" in c.reasons[0]
+    assert sg.FACT_SCHEMA not in llm.calls and sg.CRITIC_SCHEMA not in llm.calls
+
+
+def test_critic_can_reject_as_not_family_friendly():
+    critic = dict(GOOD_CRITIC, family_friendly=False, family_note="The story turns on an execution.")
+    c = sg.run_gate(FakeLLM([_pitch()], critic=critic), 1, [], fetch_wiki=wiki)[0]
+    assert not c.passed and any("execution" in r for r in c.reasons)
