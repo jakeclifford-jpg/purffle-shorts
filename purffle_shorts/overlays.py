@@ -171,6 +171,9 @@ CAPTION_STYLES = {
     "clean": CapStyle(active="#FFFFFF", active_scale=1.06, stroke_ratio=0.0, font="sans", emphasis="#FFD60A"),
     "karaoke": CapStyle(active="#FFE11A", spoken="#FFE11A", active_scale=1.06, emphasis="#FF7A59"),
     "minimal": CapStyle(active=None, active_scale=1.0, pop=False, emphasis=None),
+    # all-yellow words with a dark outline, no box, sentence case (pair with CAPTION_UPPERCASE=false)
+    "storybook": CapStyle(fill="#FFC21A", active="#FFC21A", stroke="#141414", stroke_ratio=0.12, active_scale=1.06,
+                          emphasis=None, font="sans"),
 }
 _DIGIT = re.compile(r"\d")
 
@@ -443,8 +446,9 @@ def _text_box(settings: Settings, font_path: Path | None, text: str, *, size_rat
 
 def hook_png(settings: Settings, font_path: Path | None, text: str, dest: Path,
              y_ratio: float = 0.15, max_lines: int = 3) -> tuple[Path, int]:
-    img = _text_box(settings, font_path, text, size_ratio=0.075, fill="#FFFFFF", box="#000000", box_alpha=175,
-                    max_lines=max_lines)
+    boxed = getattr(settings, "hook_box", True)
+    img = _text_box(settings, font_path, text, size_ratio=0.075 if boxed else 0.085, fill="#FFFFFF",
+                    box="#000000" if boxed else None, box_alpha=175, max_lines=max_lines)
     img.save(dest)
     return dest, int(settings.height * y_ratio)
 
@@ -507,8 +511,10 @@ def write_ass(settings: Settings, style: CapStyle, family: str, chunks: list[Chu
         f"Style: Cap,{family},{size},{_ass_color(style.fill)},{_ass_color(style.active or style.fill)},"
         f"{_ass_color(style.glow or style.stroke)},&H96000000,-1,0,0,0,100,100,0,0,1,{outline},"
         f"{2 if style.shadow else 0},5,40,40,0,1",
-        f"Style: Hook,{family},{int(U * 0.07)},&H00FFFFFF,&H00FFFFFF,&H50000000,&H50000000,-1,0,0,0,100,100,0,0,3,"
-        f"{int(U * 0.02)},0,8,60,60,{int(H * hook_y)},1",
+        (f"Style: Hook,{family},{int(U * 0.07)},&H00FFFFFF,&H00FFFFFF,&H50000000,&H50000000,-1,0,0,0,100,100,0,0,3,"
+         f"{int(U * 0.02)},0,8,60,60,{int(H * hook_y)},1" if getattr(settings, "hook_box", True) else
+         f"Style: Hook,{family},{int(U * 0.08)},&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,"
+         f"{max(2, int(U * 0.006))},2,8,60,60,{int(H * hook_y)},1"),
         f"Style: Cta,{family},{int(U * 0.058)},&H00FFFFFF,&H00FFFFFF,&H003300FF,&H003300FF,-1,0,0,0,100,100,0,0,3,"
         f"{int(U * 0.022)},0,8,60,60,{int(H * cta_y)},1",
         f"Style: Mark,{family},{int(U * 0.032)},&H66FFFFFF,&H66FFFFFF,&H90000000,&H00000000,-1,0,0,0,100,100,0,0,1,"

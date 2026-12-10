@@ -253,7 +253,18 @@ def _silent(text: str, out: Path, settings: Settings) -> tuple[Path, list[Word],
     return path, [], "silent"
 
 
-_ENGINE_FUNCS = {"edge": _edge, "openai": _openai, "elevenlabs": _elevenlabs, "kokoro": _kokoro,
+def _file(text: str, out: Path, settings: Settings) -> tuple[Path, list[Word], str]:
+    """TTS_ENGINE=file: narration recorded or generated elsewhere (e.g. an ElevenLabs or Higgsfield export).
+    TTS_VOICE is the path to the audio file; word timing comes from the aligner."""
+    src = Path(settings.tts_voice).expanduser()
+    if not settings.tts_voice or not src.is_file():
+        raise PermanentError("TTS_ENGINE=file needs TTS_VOICE set to an existing audio file")
+    dest = out / f"voice{src.suffix.lower() or '.mp3'}"
+    shutil.copyfile(src, dest)
+    return dest, [], f"file:{src.name}"
+
+
+_ENGINE_FUNCS = {"file": _file, "edge": _edge, "openai": _openai, "elevenlabs": _elevenlabs, "kokoro": _kokoro,
                  "coqui": _coqui, "system": _system, "silent": _silent}
 
 

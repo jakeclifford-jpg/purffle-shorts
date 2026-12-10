@@ -159,6 +159,7 @@ class Settings:
     ken_burns: bool = True
     progress_bar: bool = True
     hook_overlay: bool = True
+    hook_box: bool = True             # dark box behind the hook title; false = outlined text only
     watermark: str = ""               # blank = channel name; "none" = off
     end_cta: str = "Follow for more!"
     caption_style: str = "bold"       # bold|boxed|neon|clean|karaoke|minimal
@@ -333,6 +334,7 @@ class Settings:
             ken_burns=_bool(_env("KEN_BURNS", "true")),
             progress_bar=_bool(_env("PROGRESS_BAR", "true")),
             hook_overlay=_bool(_env("HOOK_OVERLAY", "true")),
+            hook_box=_bool(_env("HOOK_BOX", "true")),
             watermark=_env("WATERMARK"),
             end_cta=os.getenv("END_CTA", d.end_cta).strip(),  # set END_CTA= (empty) to disable
             caption_style=_env("CAPTION_STYLE", d.caption_style).lower(),

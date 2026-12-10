@@ -132,7 +132,7 @@ def _common(p: argparse.ArgumentParser) -> None:
     g.add_argument("--also-lang", help="also make translated copies, e.g. es,hi (same footage)")
     g.add_argument("--visuals", help="comma list: pexels,pixabay,local,openai-images,pollinations")
     r = p.add_argument_group("look & output")
-    r.add_argument("--caption-style", help="bold|boxed|neon|clean|karaoke|minimal")
+    r.add_argument("--caption-style", help="bold|boxed|neon|clean|karaoke|minimal|storybook")
     r.add_argument("--caption-position", help="upper|center|lower")
     r.add_argument("--grade", dest="color_grade", help="none|vivid|cinematic|warm|cool|bw")
     r.add_argument("--transition", help="random|none|fade|slideup|circleopen|...")

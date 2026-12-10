@@ -233,7 +233,7 @@ def mix_audio(settings: Settings, voice: Path, total: float, music: Path | None,
                 f"loudnorm={target}:measured_I={measured['input_i']}:"
                 f"measured_TP={measured['input_tp']}:measured_LRA={measured['input_lra']}:"
                 f"measured_thresh={measured['input_thresh']}:offset={measured['target_offset']}:linear=true,"
-                f"aresample=48000", "-c:a", "pcm_s16le", str(out.resolve())], label="audio loudness")
+                f"aresample=48000,aformat=channel_layouts=stereo", "-c:a", "pcm_s16le", str(out.resolve())], label="audio loudness")
     return out
 
 
