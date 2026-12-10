@@ -40,7 +40,9 @@ STORY_RUBRIC = {
                    "or state a jaw-dropping contradiction ('She turned down princes and kings, then proposed to a "
                    "penniless manipulator.')? Context first, dates first, questions or 'Did you know' score 0-3."),
     "stakes": (0.20, "Is there a person we feel for, with something huge to win or lose (a daughter, a life, a "
-                     "fortune, revenge)? Emotion beats trivia: fear, fury, love, betrayal, mercy."),
+                     "fortune, revenge), pitted against OTHER PEOPLE: a villain, a betrayer, a mark, a rival? "
+                     "Emotion beats trivia: fear, fury, love, betrayal, mercy. Person-vs-nature survival with no "
+                     "human conflict scores 6 at most."),
     "ending": (0.20, "Does the last line land like a punch: a callback that reframes the hook or the title ('The "
                      "most dangerous man on that dock was a dad.'), a payoff that reaches into today ('...won "
                      "Leonardo DiCaprio his first Oscar.'), or a mirrored line ('He walked away with a castle. She "
@@ -78,6 +80,9 @@ ANCHORS = """Calibration from the channel owner (his blueprint Shorts; aim for 8
   mirrored line: "He walked away with a castle. She walked away from him."
 - GOOD (hook 9, stakes 5, ending 8, arc 8): The Great Emu War. "Australia declared war on a bird. And lost."
   A lighter story can pass, but low stakes cost points.
+- MEH (owner called it "a bad story"; hook 9, stakes 6, ending 6, arc 5): Juliane Koepcke, sole survivor of a 1971
+  plane break-up, walks out of the jungle. Great opening image, but it is one girl against nature: no villain, no
+  betrayal, no choice between people, no dialogue, and the ending is a fact, not a punch.
 - DULL (hook 4, stakes 3, ending 2, arc 3): The Boston Molasses Flood, 1919. A strange disaster that just
   happens to people: nobody to root for, nobody acts, no reveal, no ending line.
 How these Shorts tell it: present tense; short, hard sentences; the protagonist is "he" or "she" until a late
