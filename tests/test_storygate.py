@@ -55,7 +55,7 @@ def test_tragedy_and_dull_rejected():
 
 def test_missing_source_and_few_beats_rejected():
     llm = FakeLLM([_pitch(beats=9)])
-    c = sg.run_gate(llm, 1, [], fetch_wiki=lambda t, l: ("", ""))[0]
+    c = sg.run_gate(llm, 1, [], fetch_wiki=lambda title, lang: ("", ""))[0]
     assert not c.passed
     assert any("No source" in r for r in c.reasons) and any("9 drawable beats" in r for r in c.reasons)
     assert sg.FACT_SCHEMA not in llm.calls   # never asks the model to check facts with no source
