@@ -1,4 +1,4 @@
-# TASTE.md: visual rules for every Short (v2)
+# TASTE.md: visual rules for every Short (v3)
 
 > **For Claude Code:** these rules are the standard for this repo. Apply them by updating the image prompt
 > builder, the negative prompt, the image-to-video motion prompts, the caption renderer and the edit timing.
@@ -10,6 +10,10 @@
 > The blueprint is a fully animated, cinematic 2D series look, so where v1 and v2 disagree, v2 wins.
 > Measured from the files: 80–119 s long, 24 fps, 95–100% of frames change (nothing is ever a still), and
 > shots average about 3 s.
+>
+> **v3 (2026-12-10): APPROVED.** Jake signed off on ep03 "Dad at the payphone" as good enough to post: "AI without
+> being too AI, soft without being too soft... almost tasteful, the level of cartoon. Even the hooks were better."
+> Section 11 is the exact recipe that made it. Change it only on purpose, one variable at a time.
 
 ## 1. The look in one line
 A modern hand-drawn 2D animated series: caricatured cel-shaded characters with confident ink lines,
@@ -39,8 +43,14 @@ text, watermark, extra fingers
 Lighting, rim light, depth of field and golden hour are **allowed**, because the blueprint uses all of them.
 
 ### Model settings
-- Always pass the style references (`/style-refs/`, at least 3) as image references.
-- Use the saved character reference for every recurring character so faces stay the same.
+- Make a character sheet for every recurring character first, and pass it on every shot they appear in.
+- **Style refs leak their content.** Jake's `/style-refs/` screenshots put their bear and bald biker into any shot
+  without a named character. Use them only for the character sheets and the first batch. After that, use an
+  **empty-scene frame from the same episode** (a room, a street, no people) as the style reference.
+- Never use a character close-up as a style reference, because that face then appears in every shot.
+- Name every person in the scene block. An empty scene says "nobody in the room, no people, no animals".
+- Give flashback or later-life shots their own era ("present day, he is in his fifties, no cap") so the episode's
+  setting line doesn't override them.
 
 ## 3. Colour and light
 - Light each scene like a film: dusk pinks and oranges, night blues with warm practical lights, sunlit
@@ -90,6 +100,10 @@ Lighting, rim light, depth of field and golden hour are **allowed**, because the
 - Never boost saturation. Keep the original 24 fps animation.
 
 ## 9. Story and script
+- **Family-friendly only (monetisation rule, 2026-12-10).** No sexual abuse, murder or killing on screen, suicide,
+  torture, gore, genocide, drugs, or weapons aimed at people. Danger, rescues, survival, cons, rivalries,
+  animals, inventions and absurd true events are all fine. If the story only works because of a death or a crime
+  against a child, reject it.
 - True stories with a person in danger, a scandal or a reversal. Present tense, short punchy sentences.
 - Hook in the first line, mid-action. No "Did you know".
 - About **200–280 words** for an 80–120 s Short.
@@ -104,4 +118,27 @@ Lighting, rim light, depth of field and golden hour are **allowed**, because the
 - [ ] Captions aren't yellow sentence case near 79% down, or run to 2 lines
 - [ ] Clips warp faces or add new characters
 
+- [ ] The story breaks the family-friendly rule in section 9
+
 Only post a Short that passes every line.
+
+## 11. The approved recipe (ep03, 2026-12-10)
+Reproduce this exactly. Files: `episodes/ep03-dad-at-the-payphone*.json`, `scripts/higgsfield_assemble.py`.
+
+| Step | Setting |
+|---|---|
+| Script | 252 words, 33 scenes, one sentence or less per scene. First line is the most loaded image, in present tense. |
+| Voice | ElevenLabs v4 "Callum" (preset voice `858499d9-fef5-40e1-bc29-b4dc661dc283`), one take for the whole script. |
+| Timing | faster-whisper word timestamps on the voice. Each scene lasts from its first word to the next scene's first word. |
+| Character sheets | One per recurring character, gpt_image_2_6, with the style refs. |
+| First frames | `gpt_image_2_6`, quality medium, 2k, 9:16. Prompt = style block + "Scene: [shot type], [subject + action], [light]" + era line + "Characters match the character sheets: ..." + avoid list. Refs: character sheets for who's in the shot, plus one empty-scene episode frame as the style ref. About 1.75 credits each. |
+| Frame QA | Contact sheet of every frame. Redo any with leaked characters, the wrong face or the wrong era. Expect 10–15 redos the first time. |
+| Clips | `grok_video_v15_lite`, 720p, 9:16, duration = ceil(scene length), start_image = the frame. Prompt = the section 5 template with one concrete action and one camera move. 1 credit per second. |
+| Edit | Trim each clip to its scene length, scale and crop to 1080×1920, 24 fps, hard cuts, drop the clips' own audio. |
+| Captions | ASS burn-in: Montserrat ExtraBold 78 px, #F1B844, 5 px black outline, 3 px shadow, centred at y = 1517 (79%). Up to 4 words, break at sentence ends and at commas after 2+ words. Spell names and numbers from the script ("Doucet", "eleven-year-old", "Nine thirty"). |
+| Finish | Film grain `noise=alls=3:allf=t`, loudnorm −14 LUFS, H.264 5 Mb/s (max 7), AAC 192k. About 65 MB for 100 s. |
+| Cost | About 205 credits for 100 s (33 frames + 13 redos, 116 s of clips, voice, 3 sheets). |
+| Limits | 8 image jobs and 6 video jobs at once. |
+
+What we know is weak and should improve next: the first shot held for 4.8 s, but the hook should cut every 1–2 s,
+so split the opening line across 2–3 shots.

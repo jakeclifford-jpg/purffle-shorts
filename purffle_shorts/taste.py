@@ -59,13 +59,26 @@ TITLE_SECONDS = 0.0           # v2: no title card
 TITLE_SIZE = 0.045
 
 # §8 Finishing pass: light grain only
-GRAIN = 4
+GRAIN = 3                 # v3: ep03 (approved) used noise=alls=3
 POSTERIZE_LEVELS = 0      # 0 = off
 SOFTEN_SIGMA = 0.0        # 0 = off
 
 # §9 Script
 WORDS_MIN, WORDS_MAX = 200, 280
 SCENE_WORDS_MAX = 30
+
+# §9 Family-friendly rule (monetisation). Words that flag a story or script for a human look.
+UNSAFE_TOPICS = (
+    "abuse", "abused", "abusing", "molest", "rape", "murder", "murdered", "killing", "killed",
+    "execution", "executed", "suicide", "torture", "genocide", "massacre", "auschwitz", "gas chamber",
+    "shot him", "shoots him", "gun to", "stabbed", "behead", "corpse", "gore", "overdose", "cocaine", "heroin",
+)
+
+
+def unsafe_hits(text: str) -> list[str]:
+    """Return the family-friendly red flags found in text (story pitch or script)."""
+    low = text.lower()
+    return [w for w in UNSAFE_TOPICS if re.search(r"\b" + re.escape(w) + r"\b", low)]
 
 
 def clean_scene(text: str, max_words: int = SCENE_WORDS_MAX) -> str:
@@ -131,16 +144,22 @@ def check_script(narrations: list[str]) -> Check:
         probs.append('hook starts with "Did you know"')
     if any(re.search(r"\b(like and subscribe|subscribe)\b", n, re.I) for n in narrations):
         probs.append("script asks viewers to subscribe")
+    hits = unsafe_hits(" ".join(narrations))
+    if hits:
+        probs.append("not family-friendly: " + ", ".join(hits))
     return Check(not probs, probs)
 
 
-SCRIPT_RULES = f"""House style (TASTE.md v2):
+SCRIPT_RULES = f"""House style (TASTE.md v3):
+- Family-friendly only: no abuse, killing, suicide, torture, gore, genocide or drugs. Danger, rescues, survival,
+  cons, rivalries, animals, inventions and absurd true events are fine.
 - Open mid-action: the first line states the most exciting moment as it happens, in present tense
   (e.g. "He jumps onto a stranger's yacht and smashes his shoulder into the door."). Never "Did you know".
 - {WORDS_MIN}-{WORDS_MAX} words in total. Short punchy sentences, one beat per sentence.
 - End on a twist or payoff line, not a summary. No "like and subscribe".
 - image_prompt: start with the shot type (extreme close-up, low angle, high overhead, over the shoulder, POV,
   wide establishing, framed through bars or a doorway), then one subject, one action and the light. 15-30 words,
-  at most 3 characters. Never use the same shot type twice in a row. The first 3 scenes are 1-2 s action beats.
+  at most 3 characters. Never use the same shot type twice in a row. The first 3 scenes are 1-2 s action beats:
+  split the opening line across 2-3 shots.
 - motion: the character's action plus a camera move (push-in, pull-back, crane, pan, rush at the lens).
 - emphasis: exactly one key word from the scene's narration."""
