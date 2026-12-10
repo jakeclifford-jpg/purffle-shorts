@@ -108,6 +108,9 @@ Lighting, rim light, depth of field and golden hour are **allowed**, because the
 - Hook in the first line, mid-action. No "Did you know".
 - About **200–280 words** for an 80–120 s Short.
 - End on a twist or a payoff line, not a summary. No "like and subscribe".
+- Every story must pass the story gate first (`purffle-shorts stories`, rules in `purffle_shorts/storygate.py`):
+  family-friendly, sourced and fact-checked, a cold open on the most dramatic moment, someone to root for, a
+  reveal and a punch of an ending line, and 75/100 or more from the critic.
 
 ## 10. QA checklist: reject and regenerate if ANY is true
 - [ ] Any shot is a still, or a clip barely moves
