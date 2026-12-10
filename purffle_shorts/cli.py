@@ -482,6 +482,30 @@ def cmd_prompts(args, s: Settings) -> int:
     return 0
 
 
+def cmd_stories(args, s: Settings) -> int:
+    """Story gate: scout, research, fact-check and score true-story pitches; optionally queue the winners."""
+    from . import storygate
+    from .pipeline import Studio
+    studio = Studio(s)
+    avoid = studio.history.recent_titles(80) + [i["subject"] for i in studio.history.ideas(None)]
+    pitches = storygate.load_pitches(args.pitches) if args.pitches else None
+    cands = storygate.run_gate(studio.llm, args.count, avoid, s.language.split("-")[0],
+                               ", ".join(args.niche or []) or storygate.NICHE, pitches=pitches)
+    text = storygate.report(cands)
+    print(text)
+    if args.report:
+        Path(args.report).write_text(text + "\n", encoding="utf-8")
+    if args.out:
+        Path(args.out).write_text(json.dumps([c.to_dict() for c in cands], indent=2, ensure_ascii=False) + "\n",
+                                  encoding="utf-8")
+    if args.queue:
+        for c in cands:
+            if c.passed:
+                studio.history.add_idea(c.title, "story", storygate.idea_notes(c))
+        print(f"Queued {sum(c.passed for c in cands)} story idea(s).")
+    return 0 if any(c.passed for c in cands) else 1
+
+
 def cmd_mcp(args, s: Settings) -> int:
     from .mcp_server import Server
     Server(s).serve()
@@ -551,6 +575,15 @@ def build_parser() -> argparse.ArgumentParser:
     pr.add_argument("--out", help="write the shot list here instead of printing it")
     pr.add_argument("--env-file")
     pr.set_defaults(func=cmd_prompts)
+
+    st_ = sub.add_parser("stories", help="find, fact-check and score true-story pitches (story gate)")
+    _common(st_)
+    st_.add_argument("--count", type=int, default=8, help="pitches to scout")
+    st_.add_argument("--pitches", metavar="FILE", help="gate these pitches (scout JSON shape) instead of scouting")
+    st_.add_argument("--report", metavar="FILE", help="write the markdown report here")
+    st_.add_argument("--out", metavar="FILE", help="write every candidate with its checks as JSON")
+    st_.add_argument("--queue", action="store_true", help="add the stories that pass to the idea queue")
+    st_.set_defaults(func=cmd_stories)
 
     mc = sub.add_parser("mcp", help="run as an MCP server (stdio) for Claude Desktop, Claude Code, Cursor...")
     mc.add_argument("--env-file")
