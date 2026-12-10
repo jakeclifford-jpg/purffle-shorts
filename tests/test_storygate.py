@@ -12,8 +12,8 @@ def _pitch(title="The Great Emu War", beats=16):
 
 GOOD_FACTS = {"claims": [{"claim": "Two Lewis guns were used.", "status": "supported", "note": "ok"}],
               "hook_supported": True, "twist_supported": True, "sourcing": 9, "corrections": []}
-GOOD_CRITIC = {"rubric": {"hook": 9, "twist": 8, "visuals": 8, "arc": 9, "absurdity": 9, "tone": 8},
-               "tragic": False, "weak_beats": [], "better_hook": "", "verdict": "Great."}
+GOOD_CRITIC = {"rubric": {"hook": 9, "stakes": 8, "ending": 8, "arc": 9, "visuals": 9, "surprise": 8},
+               "no_agency": False, "weak_beats": [], "better_hook": "", "verdict": "Great."}
 
 
 class FakeLLM:
@@ -44,13 +44,13 @@ def test_contradicted_claim_rejects():
     assert not c.passed and any("Contradicted" in r for r in c.reasons)
 
 
-def test_tragedy_and_dull_rejected():
-    critic = {"rubric": {"hook": 4, "twist": 2, "visuals": 7, "arc": 3, "absurdity": 6, "tone": 2},
-              "tragic": True, "weak_beats": [], "better_hook": "", "verdict": "Dull."}
+def test_no_agency_and_dull_rejected():
+    critic = {"rubric": {"hook": 4, "stakes": 3, "ending": 2, "arc": 3, "visuals": 7, "surprise": 6},
+              "no_agency": True, "weak_beats": [], "better_hook": "", "verdict": "Dull."}
     c = sg.run_gate(FakeLLM([_pitch("Molasses")], critic=critic), 1, [], fetch_wiki=wiki)[0]
     assert not c.passed
     text = " ".join(c.reasons)
-    assert "tragedy" in text and "twist 2/10" in text and "pass mark" in text
+    assert "Nobody acts" in text and "ending 2/10" in text and "pass mark" in text
 
 
 def test_missing_source_and_few_beats_rejected():

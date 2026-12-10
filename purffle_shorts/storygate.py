@@ -2,8 +2,8 @@
 
 Four passes, each with its own job, so one optimistic model can't wave its own idea through:
 
-  1. Scout        (LLM)  pitches absurd true stories, each with a hook, an arc, a twist, key claims and a
-                         14-18 shot beat list of simple single-subject drawings.
+  1. Scout        (LLM)  pitches dramatic true stories, each with a cold-open hook, a mid-story reveal, an
+                         ending line, key claims and a list of drawable story beats.
   2. Research     (code) pulls the source text for every pitch (Wikipedia, plus any extra URLs it gave).
   3. Fact-checker (LLM)  checks every claim against that text only: supported, unsupported or contradicted.
   4. Critic       (LLM)  a ruthless Shorts editor scores the pitch on a fixed rubric (STORY_RUBRIC).
@@ -27,43 +27,62 @@ from .utils import http
 
 log = logging.getLogger("purffle")
 
-NICHE = "absurd, funny, true history stories"
+NICHE = "dramatic, shocking, very human true stories from history and real life"
 PASS_MARK = 75          # weighted critic score out of 100
-BEATS_MIN, BEATS_MAX = 14, 18
+BEATS_MIN, BEATS_MAX = 14, 30
 SOURCE_CHARS = 12000    # how much source text the fact-checker sees per pitch
 CHECK_TEMPERATURE = 0.2
 
 # name: (weight, what the critic is told). Weights add up to 1.
 STORY_RUBRIC = {
-    "hook": (0.25, "Would the first line (max 9 words, a flat contradiction like 'Australia declared war on a "
-                   "bird. And lost.') stop a thumb mid-scroll? Questions and 'Did you know' score low."),
-    "twist": (0.20, "Does it end on a real punchline or reversal that lands in one line, not a summary, a moral "
-                    "or 'and that's why...'?"),
-    "visuals": (0.20, "Can every beat be drawn as ONE simple subject doing ONE small thing (a face, an animal, an "
-                      "object), max 2 characters, no crowds, maps, charts, text or abstract ideas? 14-18 distinct "
-                      "shots with no padding."),
-    "arc": (0.15, "Is there a clear someone vs something, with escalation (try, fail, try bigger, fail worse) "
-                  "rather than one event that just happens?"),
-    "absurdity": (0.15, "Does a normal viewer say 'wait, that really happened?' Funny-strange beats "
-                        "merely unusual."),
-    "tone": (0.05, "Is it comedic and light? Mass death, cruelty, or a tragedy as the main event scores 0-3."),
+    "hook": (0.25, "Do the first 3 seconds drop us into the most dramatic physical moment of the story, in present "
+                   "tense, mid-action ('He jumps onto a stranger's yacht and smashes his shoulder into the door.'), "
+                   "or state a jaw-dropping contradiction ('She turned down princes and kings, then proposed to a "
+                   "penniless manipulator.')? Context first, dates first, questions or 'Did you know' score 0-3."),
+    "stakes": (0.20, "Is there a person we feel for, with something huge to win or lose (a daughter, a life, a "
+                     "fortune, revenge)? Emotion beats trivia: fear, fury, love, betrayal, mercy."),
+    "ending": (0.20, "Does the last line land like a punch: a callback that reframes the hook or the title ('The "
+                     "most dangerous man on that dock was a dad.'), a payoff that reaches into today ('...won "
+                     "Leonardo DiCaprio his first Oscar.'), or a mirrored line ('He walked away with a castle. She "
+                     "walked away from him.')? A summary or a moral scores 0-3."),
+    "arc": (0.15, "Does it escalate, and is there at least one mid-story reveal that flips what we thought ('But how "
+                  "did the woman on the phone know? She was one of them.')? One event that just happens scores 0-3."),
+    "visuals": (0.15, "Is it full of dramatic, drawable moments (a leap, a gun to a face, a bear attack, a door "
+                      "that never opens) with a small recurring cast who each have a distinct look? Abstract "
+                      "ideas, maps, documents and crowds with no faces score low."),
+    "surprise": (0.05, "Would a normal viewer say 'that really happened?'"),
 }
 
 GATE_RULES = [
-    "Fact-check: no claim may be contradicted by the sources; the hook and twist claims must be supported.",
-    "Fact-check: sourcing score at least 6/10, and the main source page must exist.",
+    "Fact-check: no claim may be contradicted by the sources; the hook and ending claims must be supported.",
+    "Fact-check: sourcing score at least 6/10, and at least one source page must be found and read.",
     f"Visuals: at least {BEATS_MIN} beats and a visuals score of at least 6/10.",
-    "Tone: rejected if the critic marks the story as a tragedy at heart.",
+    "Agency: rejected if nobody in the story acts (a disaster that just happens to people, with no one to root for).",
     "Floor: rejected if any rubric score is 3 or below.",
     f"Pass mark: weighted score of at least {PASS_MARK}/100.",
 ]
 
-# Calibration anchors Jake gave us: what "good" and "dull" mean on this channel.
-ANCHORS = """Calibration from the channel owner:
-- GOOD (hook 9, twist 8, arc 9, absurdity 9): The Great Emu War, 1932. "Australia declared war on a bird. And
-  lost." Soldiers with machine guns vs emus, each attempt fails harder, ends with the army going home.
-- DULL (hook 4, twist 2, arc 3, tone 2): The Boston Molasses Flood, 1919. Strange, but it is one event that just
-  happens, 21 people died, there is no one trying and failing, and no punchline ending."""
+# Calibration anchors: the owner's blueprint Shorts (studied from their stills and captions) and his verdicts.
+ANCHORS = """Calibration from the channel owner (his blueprint Shorts; aim for 80-90% as good as these):
+- GOOD (hook 10, stakes 10, ending 10, arc 9): "The most dangerous man is a dad". Opens mid-action: "He jumps
+  onto a stranger's yacht and smashes his shoulder into the door. Over and over." Then the stakes ("...he's not
+  walking off this boat alive"), then "26 days earlier," a 14-year-old girl gets into a stranger's car. Her dad
+  hunts for her, a mid-story reveal (the woman claiming the reward was one of the kidnappers), arrests, and a
+  callback ending: "The most dangerous man on that dock was a dad."
+- GOOD (hook 10, stakes 10, ending 9, arc 10): Hugh Glass. Opens on the attack: "A mother grizzly tore him
+  apart." Left for dead by men paid to stay with him, he crawls back for revenge, finds the boy, points the rifle
+  at his face, hears "I needed the money for my little sister" and lets him go. Ends: the story became the film
+  that won Leonardo DiCaprio his first Oscar.
+- GOOD (hook 9, stakes 8, ending 10, arc 9): La Grande Mademoiselle. "She turned down princes and kings, then
+  handed a scrap of paper to a penniless manipulator, asking him to marry her." Love, prison, betrayal; ends on a
+  mirrored line: "He walked away with a castle. She walked away from him."
+- GOOD (hook 9, stakes 5, ending 8, arc 8): The Great Emu War. "Australia declared war on a bird. And lost."
+  A lighter story can pass, but low stakes cost points.
+- DULL (hook 4, stakes 3, ending 2, arc 3): The Boston Molasses Flood, 1919. A strange disaster that just
+  happens to people: nobody to root for, nobody acts, no reveal, no ending line.
+How these Shorts tell it: present tense; short, hard sentences; the protagonist is "he" or "she" until a late
+name reveal; 1-2 lines of real dialogue; a time jump back ("26 days earlier,") after the cold open; 60-90
+seconds."""
 
 PITCH_SCHEMA = {
     "type": "object",
@@ -73,13 +92,15 @@ PITCH_SCHEMA = {
             "title": {"type": "string"},
             "hook": {"type": "string"},
             "summary": {"type": "string"},
+            "reveal": {"type": "string"},
             "twist": {"type": "string"},
             "wikipedia_title": {"type": "string"},
             "extra_sources": {"type": "array", "items": {"type": "string"}},
             "claims": {"type": "array", "items": {"type": "string"}},
             "beats": {"type": "array", "items": {"type": "string"}},
         },
-        "required": ["title", "hook", "summary", "twist", "wikipedia_title", "extra_sources", "claims", "beats"],
+        "required": ["title", "hook", "summary", "reveal", "twist", "wikipedia_title", "extra_sources", "claims",
+                     "beats"],
         "additionalProperties": False,
     }}},
     "required": ["pitches"],
@@ -113,12 +134,12 @@ CRITIC_SCHEMA = {
     "properties": {
         "rubric": {"type": "object", "properties": {k: {"type": "integer"} for k in STORY_RUBRIC},
                    "required": list(STORY_RUBRIC), "additionalProperties": False},
-        "tragic": {"type": "boolean"},
+        "no_agency": {"type": "boolean"},
         "weak_beats": {"type": "array", "items": {"type": "integer"}},
         "better_hook": {"type": "string"},
         "verdict": {"type": "string"},
     },
-    "required": ["rubric", "tragic", "weak_beats", "better_hook", "verdict"],
+    "required": ["rubric", "no_agency", "weak_beats", "better_hook", "verdict"],
     "additionalProperties": False,
 }
 
@@ -128,7 +149,8 @@ class Candidate:
     title: str
     hook: str
     summary: str
-    twist: str
+    twist: str                                             # the ending line
+    reveal: str = ""
     wikipedia_title: str = ""
     extra_sources: list[str] = field(default_factory=list)
     claims: list[str] = field(default_factory=list)
@@ -147,26 +169,31 @@ class Candidate:
 # --- 1. Scout -------------------------------------------------------------------------------------------
 
 def scout_prompt(count: int, avoid: list[str], niche: str = NICHE) -> tuple[str, str]:
-    system = ("You are a story scout for a YouTube Shorts channel of absurd true history told in 50 seconds. "
-              "You only pitch stories that really happened and are documented on Wikipedia. You reply with a "
-              "single JSON object and nothing else.")
+    system = ("You are a story scout for a YouTube Shorts channel of true stories told as 60-90 second cartoons. "
+              "You only pitch stories that really happened and are documented by sources you could name. You "
+              "reply with a single JSON object and nothing else.")
     avoid_txt = "\n".join(f"- {a}" for a in avoid[:80]) or "- (nothing yet)"
     user = f"""Pitch {count} different stories for the niche: {niche}.
 
-What wins on this channel: a flat, unbelievable first line; someone trying to solve a problem and failing in
-escalating ways; a one-line punchline ending; and a story that can be told in simple cartoon drawings.
+What wins on this channel: a story about a person we feel for, with life-or-death, love or money stakes; a
+cold open on its most dramatic physical moment; escalation with at least one reveal that flips the story; and
+an ending line that hits like a punch. Any era is fine, including recent news stories, as long as it is
+documented. Violence is fine when it drives the story; a disaster with nobody acting is not.
 {ANCHORS}
 
 For each pitch give:
-- title: the YouTube title, max 60 characters
-- hook: the first spoken line, max 9 words, a surprising statement (never a question, never "Did you know")
-- summary: the story in 5-8 short sentences, with real names, places, years and numbers
-- twist: the final spoken line, the punchline
-- wikipedia_title: the exact English Wikipedia article title that documents it
-- extra_sources: other URLs you are confident exist (may be empty)
-- claims: the 3-6 factual claims the video depends on, hook and twist first, each checkable
-- beats: {BEATS_MIN}-{BEATS_MAX} shot descriptions in story order, each ONE subject doing ONE small thing in a
-  plain setting (e.g. "a moustached army major glaring at an emu"), max 2 characters, no crowds, maps or text
+- title: the YouTube title, max 60 characters, built like "The most dangerous man is a dad"
+- hook: the first spoken line(s), max 20 words, present tense, mid-action at the story's most dramatic moment
+  (or a jaw-dropping contradiction). Never a question, a date or "Did you know"
+- summary: the story in 6-10 short sentences, with real names, places, years and numbers
+- reveal: the mid-story turn that flips what we thought
+- twist: the final spoken line: a callback to the hook or title, a payoff reaching into today, or a mirrored line
+- wikipedia_title: the exact English Wikipedia article title, or "" if there is none
+- extra_sources: other URLs you are confident exist (news reports, museum or government pages)
+- claims: the 3-6 factual claims the video depends on, hook and ending first, each checkable
+- beats: {BEATS_MIN}-{BEATS_MAX} drawable story moments in order, starting with the cold-open action shot. Each
+  is one clear moment with at most 2 characters in focus (e.g. "the bearded dad slams his shoulder into a
+  yacht's cabin door"). No maps, documents, charts or faceless crowds
 
 Do not pitch any of these (already made or already pitched):
 {avoid_txt}"""
@@ -188,6 +215,7 @@ def scout(llm, count: int, avoid: list[str], niche: str = NICHE) -> list[Candida
         out.append(Candidate(
             title=str(p["title"]).strip(), hook=str(p.get("hook") or "").strip(),
             summary=str(p.get("summary") or "").strip(), twist=str(p.get("twist") or "").strip(),
+            reveal=str(p.get("reveal") or "").strip(),
             wikipedia_title=str(p.get("wikipedia_title") or "").strip(),
             extra_sources=[str(u) for u in p.get("extra_sources") or [] if str(u).startswith("http")][:3],
             claims=[str(c).strip() for c in p.get("claims") or [] if str(c).strip()][:8],
@@ -247,15 +275,17 @@ def research(cand: Candidate, lang: str = "en", fetch_wiki=wikipedia_text, fetch
 def fact_prompt(cand: Candidate, source: str) -> tuple[str, str]:
     system = ("You are a strict fact-checker. You judge claims ONLY against the source text given, never from "
               "memory. If the source doesn't say it, it is unsupported. You reply with one JSON object only.")
-    claims = "\n".join(f"- {c}" for c in [f"HOOK: {cand.hook}", f"TWIST: {cand.twist}", *cand.claims])
+    claims = "\n".join(f"- {c}" for c in [f"HOOK: {cand.hook}", f"ENDING: {cand.twist}", *cand.claims])
     user = f"""Check every claim this Short makes against the sources.
 
 Claims:
 {claims}
 
 For each claim: status supported / unsupported / contradicted, and a short note quoting or pointing to the
-source. A playful exaggeration is fine only if the underlying fact is supported (e.g. "lost a war" is fine
-when the source says the cull failed and the army withdrew). Set hook_supported and twist_supported.
+source. Dramatic wording is fine only if the underlying fact is supported (e.g. "tore him apart" is fine when
+the source describes a severe mauling). Invented dialogue is fine only if it is marked as a paraphrase and the
+source supports its meaning. Popular versions of famous stories are often wrong: check numbers especially.
+Set hook_supported and twist_supported (twist = the ending line).
 sourcing: 0-10 for how well the whole story is documented. corrections: exact fixes for any wrong number,
 name or date.
 
@@ -275,8 +305,8 @@ def fact_check(llm, cand: Candidate, source: str) -> dict:
 # --- 4. Critic ------------------------------------------------------------------------------------------
 
 def critic_prompt(cand: Candidate) -> tuple[str, str]:
-    system = ("You are a ruthless YouTube Shorts editor for a cartoon history channel. Most pitches are dull and "
-              "you say so. You reply with one JSON object only.")
+    system = ("You are a ruthless YouTube Shorts editor for a cartoon true-story channel. Most pitches are dull "
+              "and you say so. You reply with one JSON object only.")
     rubric = "\n".join(f"- {k}: {why}" for k, (_, why) in STORY_RUBRIC.items())
     beats = "\n".join(f"{i}. {b}" for i, b in enumerate(cand.beats, 1))
     user = f"""Score this pitch. Each rubric item is a whole number 0-10. 5 is an average Short, 8 beats most
@@ -285,14 +315,15 @@ viral Shorts, 10 is nearly impossible.
 
 {ANCHORS}
 
-Also give: tragic (true if death or cruelty is the heart of the story), weak_beats (numbers of beats that
-can't be drawn as one simple subject, or are padding), better_hook (a stronger first line, max 9 words, or ""
-if the hook is already great), verdict (one plain sentence a busy channel owner can read).
+Also give: no_agency (true if nobody in the story acts or chooses; things just happen to people), weak_beats (numbers of beats that
+can't be drawn as one simple subject, or are padding), better_hook (a stronger cold open, max 20 words, present tense,
+mid-action, or "" if the hook is already great), verdict (one plain sentence a busy channel owner can read).
 
 Title: {cand.title}
 Hook: {cand.hook}
 Story: {cand.summary}
-Twist: {cand.twist}
+Reveal: {cand.reveal}
+Ending: {cand.twist}
 Beats:
 {beats}"""
     return system, user
@@ -330,15 +361,15 @@ def judge(cand: Candidate) -> Candidate:
     if not fc.get("hook_supported", False) and not fc.get("error"):
         why.append("The hook isn't backed by the sources.")
     if not fc.get("twist_supported", False) and not fc.get("error"):
-        why.append("The twist isn't backed by the sources.")
+        why.append("The ending isn't backed by the sources.")
     if int(fc.get("sourcing") or 0) < 6 and not fc.get("error"):
         why.append(f"Thin sourcing ({fc.get('sourcing', 0)}/10).")
     if len(cand.beats) < BEATS_MIN:
         why.append(f"Only {len(cand.beats)} drawable beats (need {BEATS_MIN}).")
     if int(rubric.get("visuals", 0)) < 6:
         why.append(f"Won't translate to simple drawings (visuals {rubric.get('visuals', 0)}/10).")
-    if cr.get("tragic"):
-        why.append("A tragedy at heart, which doesn't fit the comedic tone.")
+    if cr.get("no_agency"):
+        why.append("Nobody acts: it's something that happens to people, with no one to root for.")
     low = [k for k in STORY_RUBRIC if int(rubric.get(k, 0)) <= 3]
     if low:
         why.append("Too weak on: " + ", ".join(f"{k} {rubric.get(k, 0)}/10" for k in low) + ".")
@@ -379,7 +410,7 @@ def idea_notes(c: Candidate) -> str:
     """Compact, checked brief stored with a queued idea so the script writer keeps to the facts."""
     facts = [x.get("claim") for x in c.fact_check.get("claims") or [] if x.get("status") == "supported"]
     hook = c.critic.get("better_hook") or c.hook
-    parts = [f"hook: {hook}", f"twist: {c.twist}", "checked facts: " + "; ".join(facts)]
+    parts = [f"hook: {hook}", f"reveal: {c.reveal}", f"ending: {c.twist}", "checked facts: " + "; ".join(facts)]
     parts += c.reasons
     if c.sources:
         parts.append("sources: " + " ".join(c.sources))
@@ -393,7 +424,7 @@ def report(cands: list[Candidate]) -> str:
         r = c.critic.get("rubric") or {}
         subs = ", ".join(f"{k} {r.get(k, '?')}" for k in STORY_RUBRIC)
         lines += [f"## {'PASS' if c.passed else 'REJECT'} {c.score}/100: {c.title}",
-                  f"Hook: \"{c.hook}\"  ", f"Twist: \"{c.twist}\"  ", f"Scores: {subs}  "]
+                  f"Hook: \"{c.hook}\"  ", f"Reveal: {c.reveal or '-'}  ", f"Ending: \"{c.twist}\"  ", f"Scores: {subs}  "]
         if c.critic.get("verdict"):
             lines.append(f"Critic: {c.critic['verdict']}  ")
         if c.critic.get("better_hook"):
@@ -412,5 +443,5 @@ def load_pitches(path: str) -> list[Candidate]:
     with open(path, encoding="utf-8") as f:
         data = json.loads(strip_json_fence(f.read()))
     items = data.get("pitches", data) if isinstance(data, dict) else data
-    keys = {"title", "hook", "summary", "twist", "wikipedia_title", "extra_sources", "claims", "beats"}
+    keys = {"title", "hook", "summary", "reveal", "twist", "wikipedia_title", "extra_sources", "claims", "beats"}
     return [Candidate(**{k: v for k, v in p.items() if k in keys}) for p in items]

@@ -93,7 +93,8 @@ static camera or very slow push-in, keep the flat 2D style, no morphing, no new 
 - 110–140 words for a ~50s Short. Short sentences. One idea per sentence.
 - End on a punchline or twist, not a summary. No "like and subscribe" in the script.
 - Every story must pass the story gate first (`purffle-shorts stories`, rules in `purffle_shorts/storygate.py`):
-  sourced and fact-checked, 14-18 drawable beats, not a tragedy at heart, and 75/100 or more from the critic.
+  sourced and fact-checked, a cold open on the most dramatic moment, someone to root for, a reveal and a
+  punch of an ending line, and 75/100 or more from the critic.
 
 ## 10. QA checklist: reject and regenerate if ANY is true
 - [ ] Any shot looks glossy, 3D, painterly, anime or "AI-polished"
