@@ -1,0 +1,319 @@
+{
+ "topic": "Juan Pujol García, the double agent Garbo, and his 27 imaginary spies",
+ "title": "The Spy Who Made Up 27 Spies",
+ "hook_text": "The spy who made it all up",
+ "style": "story",
+ "category": "education",
+ "description": "Britain didn't want him as a spy, so he went to work for the other side and invented everything. His lies helped shape D-Day.",
+ "hashtags": [
+  "ww2",
+  "spy",
+  "history",
+  "shorts"
+ ],
+ "tags": [
+  "garbo spy",
+  "juan pujol garcia",
+  "d-day deception",
+  "double agent"
+ ],
+ "characters": {
+  "pujol": "Juan Pujol, a slim balding Spanish man in his late 20s with a neat moustache, round glasses, sharp grey suit, mischievous eyes",
+  "officer": "a stiff German intelligence officer with slicked hair, monocle and grey uniform"
+ },
+ "scenes": [
+  {
+   "narration": "The British turn him away. Three times.",
+   "emphasis": [
+    "Three"
+   ],
+   "framing": "close-up",
+   "image_prompt": "low angle, a slim moustached man in round glasses watching an embassy door slam shut in his face, rain on Madrid cobbles",
+   "motion": "the door slams toward camera, rain streaks",
+   "character": "pujol"
+  },
+  {
+   "narration": "So he becomes a Nazi spy instead.",
+   "emphasis": [
+    "spy"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, the man shaking hands with a monocled officer in a smoky Madrid office, red lamp glow",
+   "motion": "they shake hands, camera pushes in on the monocle",
+   "character": "pujol"
+  },
+  {
+   "narration": "And makes everything up.",
+   "emphasis": [
+    "everything"
+   ],
+   "framing": "close-up",
+   "image_prompt": "extreme close-up, the man's mischievous smile as he types, typewriter keys blurred in the foreground",
+   "motion": "the keys clack, push-in on the smile",
+   "character": "pujol"
+  },
+  {
+   "narration": "His name is Juan Pujol.",
+   "emphasis": [
+    "Juan"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up portrait, the slim man in a sharp grey suit adjusting his glasses, Barcelona balcony behind, warm light",
+   "motion": "he pushes up his glasses, slow push-in",
+   "character": "pujol"
+  },
+  {
+   "narration": "He pretends to be a pro-Nazi government official.",
+   "emphasis": [
+    "official"
+   ],
+   "framing": "close-up",
+   "image_prompt": "mid shot, the slim moustached man in round glasses saluting stiffly in a borrowed official uniform in front of a mirror, lamplight",
+   "motion": "he salutes and winks at his reflection, push-in",
+   "character": "pujol"
+  },
+  {
+   "narration": "German agents in Madrid hire him.",
+   "emphasis": [
+    "hire"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, the monocled officer sliding a codebook and a bottle of invisible ink across a desk, cigarette smoke",
+   "motion": "the objects slide toward camera",
+   "character": "officer"
+  },
+  {
+   "narration": "They send him to spy on Britain.",
+   "emphasis": [
+    "Britain"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide shot, a ferry silhouetted on a grey sea toward white cliffs, gulls overhead, soft hand-drawn storybook texture, cinematic depth",
+   "motion": "the ferry chugs forward, slow pan"
+  },
+  {
+   "narration": "He goes to Lisbon instead.",
+   "emphasis": [
+    "Lisbon"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide establishing shot, a sunny Lisbon street with a yellow tram climbing a hill, the man strolling with a suitcase",
+   "motion": "the tram rattles past, camera cranes down",
+   "character": "pujol"
+  },
+  {
+   "narration": "He writes his reports from a tour guide, train timetables, and newsreels.",
+   "emphasis": [
+    "guide"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, the man in a café surrounded by open guidebooks and timetables, scribbling, sunny window",
+   "motion": "he flips a page and scribbles, camera drifts over the table",
+   "character": "pujol"
+  },
+  {
+   "narration": "He says men in Glasgow will do anything for a litre of wine.",
+   "emphasis": [
+    "wine"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, a glass of red wine beside a report on a café table, sunlight through the glass",
+   "motion": "light glints on the wine, rack focus to the report"
+  },
+  {
+   "narration": "The Germans love it.",
+   "emphasis": [
+    "love"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, the monocled officer reading a report and nodding happily, lamp-lit office, soft hand-drawn storybook texture, cinematic depth",
+   "motion": "his monocle pops out in delight, push-in",
+   "character": "officer"
+  },
+  {
+   "narration": "Then the British finally take notice.",
+   "emphasis": [
+    "notice"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide shot, a London street at night with a black car pulling up, rain and gaslight",
+   "motion": "the car door opens, camera pans up"
+  },
+  {
+   "narration": "They give him a codename: Garbo. After the movie star, because he's the best actor in the world.",
+   "emphasis": [
+    "actor"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, the man taking a theatrical bow in a dim MI5 office, two officers clapping behind",
+   "motion": "he bows deeply, camera pushes in",
+   "character": "pujol"
+  },
+  {
+   "narration": "Now he lies to Germany. For Britain.",
+   "emphasis": [
+    "lies"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, the man at a radio set wearing headphones, tapping a key, a British officer behind him, green lamp",
+   "motion": "he taps the key, camera circles slowly",
+   "character": "pujol"
+  },
+  {
+   "narration": "He invents twenty-seven agents. None of them exist.",
+   "emphasis": [
+    "exist"
+   ],
+   "framing": "wide",
+   "image_prompt": "high overhead shot, a desk covered in index cards with sketched faces, the man arranging them like a deck",
+   "motion": "his hands shuffle the cards, camera cranes down",
+   "character": "pujol"
+  },
+  {
+   "narration": "A Glasgow contact.",
+   "emphasis": [
+    "Glasgow"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, a sketched index card of a young student with a book, pinned to a corkboard",
+   "motion": "a pin presses in, push-in"
+  },
+  {
+   "narration": "An agent in Liverpool who \"dies,\" so the Germans pay his widow a pension.",
+   "emphasis": [
+    "pension"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, the man pinning a fake newspaper obituary to the corkboard with a smirk, lamplight",
+   "motion": "he pins it and smirks, camera pushes in",
+   "character": "pujol"
+  },
+  {
+   "narration": "Then comes D-Day. 1944.",
+   "emphasis": [
+    "D-Day"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide shot, hundreds of landing boats crossing a stormy grey sea at dawn, distant cliffs",
+   "motion": "the boats plough forward, camera cranes over them"
+  },
+  {
+   "narration": "He sends more than five hundred radio messages.",
+   "emphasis": [
+    "five"
+   ],
+   "framing": "close-up",
+   "image_prompt": "extreme close-up, a finger tapping a Morse key at speed, sparks of light from a lamp",
+   "motion": "the finger taps, quick push-in"
+  },
+  {
+   "narration": "On the night of the invasion, he warns Germany. On purpose, too late.",
+   "emphasis": [
+    "late"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, the man glancing at a clock showing three, then calmly tapping the key, green lamp",
+   "motion": "he checks the clock and taps, camera holds on the clock",
+   "character": "pujol"
+  },
+  {
+   "narration": "Then he tells them Normandy is a trick. The real attack is coming at Calais.",
+   "emphasis": [
+    "Calais"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, the monocled officer moving a toy army marker on a big map from one coast to another, lamplight",
+   "motion": "his hand slides the marker, push-in",
+   "character": "officer"
+  },
+  {
+   "narration": "They believe him.",
+   "emphasis": [
+    "believe"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, the monocled officer nodding grimly, the map reflected in his monocle, soft hand-drawn storybook texture, cinematic depth",
+   "motion": "he nods, slow push-in",
+   "character": "officer"
+  },
+  {
+   "narration": "German divisions wait at Calais all summer.",
+   "emphasis": [
+    "summer"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide shot, rows of tanks parked on empty cliffs under a summer sky, soldiers bored, gulls overhead",
+   "motion": "a soldier yawns, camera pans along the tanks"
+  },
+  {
+   "narration": "For an army that doesn't exist.",
+   "emphasis": [
+    "exist"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide shot, an empty English field with inflatable fake tanks sagging in the breeze, sunset",
+   "motion": "a fake tank wobbles, camera cranes up"
+  },
+  {
+   "narration": "Then Germany awards him the Iron Cross. By radio.",
+   "emphasis": [
+    "Iron"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, the man listening to a crackling radio with a huge grin, headphones on, lamplight",
+   "motion": "he grins wider, push-in",
+   "character": "pujol"
+  },
+  {
+   "narration": "Months later, Britain gives him an MBE.",
+   "emphasis": [
+    "MBE"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, a medal pinned onto the man's suit in a grand palace room, chandeliers glowing",
+   "motion": "the medal is pinned, camera pulls back",
+   "character": "pujol"
+  },
+  {
+   "narration": "After the war, he fakes his own death in Africa.",
+   "emphasis": [
+    "fakes"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide shot, a sun-baked colonial street in Angola, a lone figure in a white suit walking away into the heat haze",
+   "motion": "the figure walks off, camera holds",
+   "character": "pujol"
+  },
+  {
+   "narration": "And disappears.",
+   "emphasis": [
+    "disappears"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, a pair of round glasses left on a café table, sunlight, palm shadows, soft hand-drawn storybook texture, cinematic depth",
+   "motion": "a palm shadow drifts across, slow push-in"
+  },
+  {
+   "narration": "Germany gave him a medal. Britain gave him a medal.",
+   "emphasis": [
+    "medal"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, two different medals side by side on a velvet cloth, warm lamplight, soft hand-drawn storybook texture, cinematic depth",
+   "motion": "light glints across both, slow push-in"
+  },
+  {
+   "narration": "For the same lies.",
+   "emphasis": [
+    "same"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, the man adjusting his glasses and smiling straight at the viewer, typewriter behind, soft hand-drawn storybook texture, cinematic depth",
+   "motion": "he smiles, camera holds",
+   "character": "pujol"
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Juan_Pujol_Garc%C3%ADa"
+ ]
+}

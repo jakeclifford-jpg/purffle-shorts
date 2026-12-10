@@ -1,0 +1,319 @@
+{
+ "topic": "The Bone Wars: the fossil feud between Edward Drinker Cope and Othniel Charles Marsh",
+ "title": "Two Scientists Went to War Over Dinosaurs",
+ "hook_text": "The Bone Wars",
+ "style": "story",
+ "category": "education",
+ "description": "Two of America's greatest scientists turned a friendship into a decades-long feud over dinosaur bones. It ended with one of the strangest challenges in science.",
+ "hashtags": [
+  "dinosaurs",
+  "history",
+  "truestory",
+  "shorts"
+ ],
+ "tags": [
+  "bone wars",
+  "cope and marsh",
+  "dinosaur history",
+  "paleontology"
+ ],
+ "characters": {
+  "cope": "Edward Drinker Cope, a wiry fiery man in his 30s with a sharp moustache, wild dark hair, rumpled field jacket",
+  "marsh": "Othniel Charles Marsh, a heavy, bald, bearded man in his 40s, smug smile, tight waistcoat and pocket watch"
+ },
+ "scenes": [
+  {
+   "narration": "He puts the dinosaur's head on the wrong end.",
+   "emphasis": [
+    "wrong"
+   ],
+   "framing": "close-up",
+   "image_prompt": "low angle, a fiery moustached scientist proudly fixing a huge reptile skull onto the tail of a long fossil skeleton, museum lamplight",
+   "motion": "he slots the skull in place and beams, camera cranes up the skeleton",
+   "character": "cope"
+  },
+  {
+   "narration": "And his rival tells the whole world.",
+   "emphasis": [
+    "world"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, a bald bearded scientist pointing at the skeleton and laughing to a crowd of gentlemen, gaslight",
+   "motion": "he jabs his finger and laughs, camera whips to the skull",
+   "character": "marsh"
+  },
+  {
+   "narration": "America, the 1870s.",
+   "emphasis": [
+    "1870s"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide establishing shot, endless red badlands under a huge sunset sky, a tiny wagon on the horizon",
+   "motion": "the wagon rolls, slow crane down"
+  },
+  {
+   "narration": "Two brilliant scientists, both obsessed with one thing: fossils.",
+   "emphasis": [
+    "fossils"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, the two scientists side by side brushing dust off a giant bone, golden afternoon light",
+   "motion": "they both reach for the same bone, camera pushes in"
+  },
+  {
+   "narration": "Edward Drinker Cope.",
+   "emphasis": [
+    "Cope"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up portrait, the fiery moustached scientist with wild hair grinning, desert sun behind, soft hand-drawn storybook texture, cinematic depth",
+   "motion": "he grins wider, slow push-in",
+   "character": "cope"
+  },
+  {
+   "narration": "Othniel Charles Marsh.",
+   "emphasis": [
+    "Marsh"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up portrait, the bald bearded scientist checking his pocket watch with a smug look, lamplit study",
+   "motion": "he snaps the watch shut, push-in",
+   "character": "marsh"
+  },
+  {
+   "narration": "They start out as friends. They even name species after each other.",
+   "emphasis": [
+    "friends"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, the two scientists shaking hands warmly on a museum staircase, sunlight through tall windows",
+   "motion": "they shake hands, camera cranes up"
+  },
+  {
+   "narration": "Then comes the sea monster.",
+   "emphasis": [
+    "monster"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide shot, a long-necked sea reptile skeleton mounted in a grand hall, lamplight, tiny visitors below",
+   "motion": "lamps flicker, slow pan along the neck"
+  },
+  {
+   "narration": "Cope rebuilds the skeleton, and puts the skull on the end of its tail.",
+   "emphasis": [
+    "tail"
+   ],
+   "framing": "close-up",
+   "image_prompt": "extreme close-up, a reptile skull bolted onto the thin end of a tail, a brass plaque glinting",
+   "motion": "a bolt tightens, push-in"
+  },
+  {
+   "narration": "Marsh makes sure everyone knows.",
+   "emphasis": [
+    "everyone"
+   ],
+   "framing": "mid",
+   "image_prompt": "over the shoulder of the bald scientist whispering to two gossiping gentlemen in top hats, cigar smoke, club lamplight",
+   "motion": "they burst out laughing, camera drifts in",
+   "character": "marsh"
+  },
+  {
+   "narration": "Cope is humiliated. And the war begins.",
+   "emphasis": [
+    "war"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, the fiery scientist's face turning red, fists clenched, a ripped science journal in his hand",
+   "motion": "he crumples the journal, fast push-in",
+   "character": "cope"
+  },
+  {
+   "narration": "They race out west, hiring teams to dig up the frontier first.",
+   "emphasis": [
+    "west"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide shot, two rival wagon teams racing across a prairie in opposite directions, dust clouds, dramatic sky",
+   "motion": "the wagons charge past, camera pans"
+  },
+  {
+   "narration": "Marsh secretly pays off the quarry workers.",
+   "emphasis": [
+    "pays"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, a gloved hand slipping coins into a dusty worker's palm behind a rock, sunset light",
+   "motion": "the coins clink into the palm, rack focus to the worker's grin"
+  },
+  {
+   "narration": "Both sides send spies to watch the other's digs.",
+   "emphasis": [
+    "spies"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, a man in a bowler hat peering through a spyglass from behind a boulder at a dig site",
+   "motion": "he adjusts the spyglass, camera pushes over his shoulder"
+  },
+  {
+   "narration": "They poach each other's diggers.",
+   "emphasis": [
+    "poach"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, a digger with a shovel walking from one camp to the other while both scientists glare, dusk",
+   "motion": "the digger shrugs and swaps sides, camera follows him"
+  },
+  {
+   "narration": "They even smash bones so the other can't have them.",
+   "emphasis": [
+    "smash"
+   ],
+   "framing": "close-up",
+   "image_prompt": "low angle, a sledgehammer raised over a fossil in the rock, dust exploding, harsh noon light",
+   "motion": "the hammer swings down, dust bursts at the lens"
+  },
+  {
+   "narration": "But the feud does something nobody expects.",
+   "emphasis": [
+    "nobody"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide shot, a huge dinosaur skeleton slowly rising on ropes in a canyon, workers small below, golden light",
+   "motion": "the skeleton lifts, camera cranes up with it"
+  },
+  {
+   "narration": "Racing each other, they name more than a hundred and thirty new species.",
+   "emphasis": [
+    "hundred"
+   ],
+   "framing": "wide",
+   "image_prompt": "high overhead shot, a vast museum hall filled with dinosaur skeletons, visitors tiny between them",
+   "motion": "camera glides over the skeletons"
+  },
+  {
+   "narration": "Marsh names Triceratops. And Stegosaurus.",
+   "emphasis": [
+    "Triceratops"
+   ],
+   "framing": "close-up",
+   "image_prompt": "low angle, the bald scientist posing proudly beside a three-horned dinosaur skull, lamplit hall, soft hand-drawn storybook texture, cinematic depth",
+   "motion": "he puffs out his chest, push-in",
+   "character": "marsh"
+  },
+  {
+   "narration": "Dinosaurs every kid knows today came out of this feud.",
+   "emphasis": [
+    "feud"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide shot, excited children pointing up at towering dinosaur skeletons in a grand modern museum hall, warm skylight",
+   "motion": "a child points up, camera cranes up the skeleton"
+  },
+  {
+   "narration": "But the war costs them everything.",
+   "emphasis": [
+    "everything"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, a nearly empty money purse turned upside down over a desk, a single coin falling, lamplight",
+   "motion": "the coin falls and spins, push-in"
+  },
+  {
+   "narration": "By the 1890s, both men are broke.",
+   "emphasis": [
+    "broke"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, the two older scientists back to back in dusty empty offices, bare shelves, grey light",
+   "motion": "they both sigh, camera pulls back"
+  },
+  {
+   "narration": "Marsh has to mortgage his house and ask Yale for a salary.",
+   "emphasis": [
+    "mortgage"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, the bald scientist signing papers at a banker's desk, his grand house visible through the window, rain",
+   "motion": "he signs reluctantly, camera drifts to the window",
+   "character": "marsh"
+  },
+  {
+   "narration": "In 1897, Cope dies.",
+   "emphasis": [
+    "1897"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide shot, a quiet study with an empty armchair and a fossil on the desk, late evening light",
+   "motion": "dust floats in the light, slow push-in"
+  },
+  {
+   "narration": "But he has one last move.",
+   "emphasis": [
+    "last"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, an old hand sealing a letter with red wax, a fossil tooth beside it, candlelight",
+   "motion": "the seal presses down, push-in"
+  },
+  {
+   "narration": "He leaves his own skull to science.",
+   "emphasis": [
+    "skull"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, a lawyer reading a will aloud to stunned listeners in a wood-panelled room",
+   "motion": "the listeners gasp, camera pans across them"
+  },
+  {
+   "narration": "So his brain can be measured.",
+   "emphasis": [
+    "brain"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, a brass measuring calliper beside a human skull on a museum shelf, soft lamplight",
+   "motion": "the calliper glints, slow push-in"
+  },
+  {
+   "narration": "Against Marsh's.",
+   "emphasis": [
+    "Marsh's"
+   ],
+   "framing": "close-up",
+   "image_prompt": "extreme close-up, the bald scientist reading a newspaper and choking on his tea, lamplit study",
+   "motion": "he sputters, quick push-in",
+   "character": "marsh"
+  },
+  {
+   "narration": "Marsh never accepts the challenge. He dies two years later.",
+   "emphasis": [
+    "never"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, the bald scientist folding the newspaper and turning away from the window, rain outside",
+   "motion": "he turns his back, camera holds",
+   "character": "marsh"
+  },
+  {
+   "narration": "Cope got one head wrong.",
+   "emphasis": [
+    "head"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, the reptile skull on the wrong end of the skeleton, a spotlight on it, empty hall",
+   "motion": "the spotlight flickers, slow push-in"
+  },
+  {
+   "narration": "So he made sure the world remembered his.",
+   "emphasis": [
+    "remembered"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, the fiery scientist's portrait in a gilded frame, a sly smile, warm museum light",
+   "motion": "light sweeps across the portrait, camera pulls back",
+   "character": "cope"
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Bone_Wars"
+ ]
+}

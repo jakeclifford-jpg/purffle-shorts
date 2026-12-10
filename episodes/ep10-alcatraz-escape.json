@@ -1,0 +1,318 @@
+{
+ "topic": "The June 1962 escape from Alcatraz by Frank Morris and John and Clarence Anglin",
+ "title": "The Alcatraz Escape Nobody Solved",
+ "hook_text": "Three dummy heads",
+ "style": "story",
+ "category": "education",
+ "description": "In 1962 three men vanished from the most secure prison in America, leaving fake heads in their beds. Nobody knows where they went.",
+ "hashtags": [
+  "alcatraz",
+  "history",
+  "mystery",
+  "shorts"
+ ],
+ "tags": [
+  "alcatraz escape",
+  "frank morris",
+  "anglin brothers",
+  "unsolved"
+ ],
+ "characters": {
+  "morris": "Frank Morris, a quiet sharp-eyed man in his 30s with slicked dark hair and a prison-issue blue shirt",
+  "john": "John Anglin, a tall lean man in his 30s with a long jaw and wavy brown hair, prison blues",
+  "clarence": "Clarence Anglin, John's younger brother, shorter, round face, cheeky grin, prison blues",
+  "guard": "a stern prison guard in a grey uniform and peaked cap holding a flashlight"
+ },
+ "scenes": [
+  {
+   "narration": "A guard shines his flashlight into the cell.",
+   "emphasis": [
+    "flashlight"
+   ],
+   "framing": "close-up",
+   "image_prompt": "low angle close-up, a stern guard sweeping a flashlight beam through cell bars, dark cellblock behind",
+   "motion": "the beam swings into the lens, camera pushes through the bars",
+   "character": "guard"
+  },
+  {
+   "narration": "A man is asleep in the bed.",
+   "emphasis": [
+    "asleep"
+   ],
+   "framing": "mid",
+   "image_prompt": "framed through cell bars, a figure under a grey blanket with dark hair on the pillow, flashlight glow",
+   "motion": "the beam lingers, slow push-in"
+  },
+  {
+   "narration": "Except it's a head made of soap, toilet paper and hair.",
+   "emphasis": [
+    "soap"
+   ],
+   "framing": "close-up",
+   "image_prompt": "extreme close-up, a painted fake head with real hair resting on a pillow, flashlight glare on its glassy face",
+   "motion": "the beam moves away, camera holds on the eyes"
+  },
+  {
+   "narration": "Alcatraz. June 1962.",
+   "emphasis": [
+    "1962"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide establishing shot, the island prison in San Francisco Bay at dusk, fog rolling in, lighthouse beam sweeping",
+   "motion": "the lighthouse beam sweeps, slow crane down"
+  },
+  {
+   "narration": "The prison no one is supposed to escape.",
+   "emphasis": [
+    "escape"
+   ],
+   "framing": "wide",
+   "image_prompt": "high overhead shot, the stark cellblock with rows of cells and a guard walkway, cold light",
+   "motion": "camera glides along the tiers"
+  },
+  {
+   "narration": "Frank Morris and brothers John and Clarence Anglin have a plan.",
+   "emphasis": [
+    "plan"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, three prisoners leaning close in a prison yard, whispering, fog and harsh floodlights",
+   "motion": "they lean in, camera circles them",
+   "character": "morris"
+  },
+  {
+   "narration": "For six months, they dig.",
+   "emphasis": [
+    "dig"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, hands scraping at concrete around a vent grille under a sink, dust falling, dim cell light",
+   "motion": "dust trickles, slow push-in"
+  },
+  {
+   "narration": "Spoons. Saw blades. A drill made from a vacuum motor.",
+   "emphasis": [
+    "drill"
+   ],
+   "framing": "close-up",
+   "image_prompt": "extreme close-up, a homemade drill whirring against concrete, sparks and dust, a bent spoon beside it",
+   "motion": "the drill whirrs, push-in"
+  },
+  {
+   "narration": "They widen the vents under their sinks.",
+   "emphasis": [
+    "vents"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, a prisoner on his knees squeezing his shoulders into a widened vent under a cell sink, dim light",
+   "motion": "he wriggles in, camera follows",
+   "character": "john"
+  },
+  {
+   "narration": "They hide the holes with painted cardboard.",
+   "emphasis": [
+    "cardboard"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, a painted cardboard panel sliding into place over a hole, perfectly matching the wall",
+   "motion": "the panel slides in, camera pulls back"
+  },
+  {
+   "narration": "And Morris plays the accordion to cover the noise.",
+   "emphasis": [
+    "accordion"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, the quiet sharp-eyed prisoner squeezing an accordion on his bunk, eyes on the corridor, warm lamp",
+   "motion": "he plays and glances sideways, camera drifts in",
+   "character": "morris"
+  },
+  {
+   "narration": "On top of the cellblock, they build a secret workshop.",
+   "emphasis": [
+    "workshop"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide shot, a hidden space atop the cellblock lit by a single bulb, raincoats and tools spread out, pipes overhead",
+   "motion": "the bulb sways, camera cranes down"
+  },
+  {
+   "narration": "From more than fifty raincoats, they stitch a raft.",
+   "emphasis": [
+    "raft"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, two prisoners stitching yellow raincoats together into a raft, a magazine open beside them",
+   "motion": "needles pull thread, camera pans across the raft",
+   "character": "clarence"
+  },
+  {
+   "narration": "June 11th. Lights out. The heads go in the beds.",
+   "emphasis": [
+    "heads"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, hands tucking a painted head onto a pillow and pulling up a blanket, darkness falling",
+   "motion": "the blanket pulls up, the light snaps off"
+  },
+  {
+   "narration": "But one man can't get out.",
+   "emphasis": [
+    "can't"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, a fourth prisoner straining at a vent grille that won't budge, sweat on his face, dark cell",
+   "motion": "he yanks the grille, it doesn't move, push-in"
+  },
+  {
+   "narration": "Allen West's vent is stuck in hardened cement.",
+   "emphasis": [
+    "cement"
+   ],
+   "framing": "close-up",
+   "image_prompt": "extreme close-up, a grille edge sealed with hardened cement, fingers scraping at it uselessly, soft hand-drawn storybook texture, cinematic depth",
+   "motion": "the fingers scrape, camera holds"
+  },
+  {
+   "narration": "The other three climb to the roof.",
+   "emphasis": [
+    "roof"
+   ],
+   "framing": "wide",
+   "image_prompt": "low angle, three figures climbing a ventilation shaft toward a moonlit roof hatch, wind and fog",
+   "motion": "they climb toward camera, camera cranes up"
+  },
+  {
+   "narration": "They slide fifty feet down a pipe.",
+   "emphasis": [
+    "pipe"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide shot, three silhouettes sliding down a tall pipe on the side of the prison, searchlight passing above",
+   "motion": "they slide down, the searchlight sweeps just above them"
+  },
+  {
+   "narration": "They climb two barbed-wire fences.",
+   "emphasis": [
+    "fences"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, a prisoner hauling himself over a barbed-wire fence, coat thrown over the wire, fog",
+   "motion": "he swings over, camera pans",
+   "character": "clarence"
+  },
+  {
+   "narration": "At ten o'clock, they push the raft into the dark water.",
+   "emphasis": [
+    "raft"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide shot, three figures pushing a raincoat raft into the black bay, the city lights glowing across the water",
+   "motion": "the raft floats off, camera holds on the shore"
+  },
+  {
+   "narration": "The guards don't notice until seven the next morning.",
+   "emphasis": [
+    "seven"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, the stern guard pulling back a blanket to reveal the fake head, his jaw dropping, morning light",
+   "motion": "he yanks the blanket, quick push-in",
+   "character": "guard"
+  },
+  {
+   "narration": "By then, they're gone.",
+   "emphasis": [
+    "gone"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide shot, the empty foggy bay at dawn, a siren light spinning on the island behind",
+   "motion": "the siren spins, camera pans across the water"
+  },
+  {
+   "narration": "Searchers find a paddle, and a wallet with family photos.",
+   "emphasis": [
+    "wallet"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, a wet plastic-wrapped wallet in a searcher's gloved hand, old photos visible inside, grey light",
+   "motion": "the hand turns it over, push-in"
+  },
+  {
+   "narration": "Nothing else. Ever.",
+   "emphasis": [
+    "Nothing"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide shot, a coast guard boat drifting alone in thick fog, searchlight cutting through, soft hand-drawn storybook texture, cinematic depth",
+   "motion": "the searchlight fades, camera pulls back"
+  },
+  {
+   "narration": "The FBI says they most likely drowned.",
+   "emphasis": [
+    "drowned"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, an FBI agent closing a thick file and stamping it, office blinds striping the light",
+   "motion": "the stamp comes down, camera pushes in"
+  },
+  {
+   "narration": "But the Anglins' mother reportedly gets flowers every Mother's Day.",
+   "emphasis": [
+    "flowers"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, a bouquet of flowers on a farmhouse doorstep, a small card with no name, soft morning light",
+   "motion": "a breeze stirs the petals, slow push-in"
+  },
+  {
+   "narration": "No name on the card.",
+   "emphasis": [
+    "name"
+   ],
+   "framing": "close-up",
+   "image_prompt": "extreme close-up, a blank flower card fluttering in the breeze, sunlight, soft hand-drawn storybook texture, cinematic depth",
+   "motion": "the card flutters, camera holds"
+  },
+  {
+   "narration": "But the US Marshals never closed the case.",
+   "emphasis": [
+    "Marshals"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, a US Marshal in a modern office pinning three old mugshots to a corkboard, desk lamp glowing",
+   "motion": "he pins the last photo, camera pushes in"
+  },
+  {
+   "narration": "\"There's an active warrant.\"",
+   "emphasis": [
+    "warrant"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, a wanted poster with three faces and the word warrant, pinned under a desk lamp in a dark office",
+   "motion": "the lamp buzzes, slow push-in"
+  },
+  {
+   "narration": "The guards were fooled by three fake heads.",
+   "emphasis": [
+    "fake"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, three painted fake heads lined up on a shelf in an empty cell, moonlight through the bars",
+   "motion": "moonlight shifts across them, slow push-in"
+  },
+  {
+   "narration": "Sixty years later, nobody knows where the real ones went.",
+   "emphasis": [
+    "nobody"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide shot, the empty island prison at sunset, three tiny figures on a distant shore across the bay",
+   "motion": "the figures fade into the haze, camera pulls back"
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/June_1962_Alcatraz_escape_attempt",
+  "https://en.wikipedia.org/wiki/Frank_Morris_(criminal)"
+ ]
+}

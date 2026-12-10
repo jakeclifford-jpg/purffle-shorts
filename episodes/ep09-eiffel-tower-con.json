@@ -1,0 +1,330 @@
+{
+ "topic": "Victor Lustig, the con man who 'sold' the Eiffel Tower in 1925",
+ "title": "He Sold the Eiffel Tower",
+ "hook_text": "He sold the Eiffel Tower",
+ "style": "story",
+ "category": "education",
+ "description": "In 1925 a con man sold the Eiffel Tower to a scrap dealer, and the buyer was too embarrassed to tell anyone. That was only the beginning.",
+ "hashtags": [
+  "history",
+  "conman",
+  "truestory",
+  "shorts"
+ ],
+ "tags": [
+  "victor lustig",
+  "eiffel tower scam",
+  "con artist",
+  "al capone"
+ ],
+ "characters": {
+  "lustig": "Victor Lustig, a suave man around 35 with slicked-back dark hair, thin moustache, a scar on his cheek, tailored three-piece suit and cane",
+  "poisson": "André Poisson, a nervous round scrap dealer with a bald head, sweaty brow and ill-fitting suit",
+  "capone": "Al Capone, a broad man with a fedora, cigar, wide pinstriped suit and a scar on his cheek"
+ },
+ "scenes": [
+  {
+   "narration": "He sells the Eiffel Tower.",
+   "emphasis": [
+    "Eiffel"
+   ],
+   "framing": "wide",
+   "image_prompt": "low angle wide shot, a suave man in a three-piece suit spreading his arms beneath the Eiffel Tower, sunset clouds racing",
+   "motion": "he spreads his arms, camera cranes up the tower",
+   "character": "lustig"
+  },
+  {
+   "narration": "For scrap.",
+   "emphasis": [
+    "scrap"
+   ],
+   "framing": "close-up",
+   "image_prompt": "extreme close-up, a stamped contract being slid across a marble table, a pen beside it, warm hotel light",
+   "motion": "the contract slides toward camera"
+  },
+  {
+   "narration": "And the buyer is too embarrassed to tell the police.",
+   "emphasis": [
+    "embarrassed"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, a sweaty bald man hiding his face behind his hat, red with shame, Paris street behind",
+   "motion": "he lowers the hat slowly, push-in",
+   "character": "poisson"
+  },
+  {
+   "narration": "Paris, 1925. Victor Lustig reads the morning paper.",
+   "emphasis": [
+    "paper"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, the suave man reading a newspaper at a café table, the tower in the background, morning light",
+   "motion": "he lowers the paper and smiles, camera pushes in",
+   "character": "lustig"
+  },
+  {
+   "narration": "The tower costs a fortune to keep up.",
+   "emphasis": [
+    "fortune"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide shot, workers dangling on ropes painting the Eiffel Tower, paint buckets swinging, hazy sky",
+   "motion": "a bucket swings, camera pans across the girders"
+  },
+  {
+   "narration": "And he has an idea.",
+   "emphasis": [
+    "idea"
+   ],
+   "framing": "close-up",
+   "image_prompt": "extreme close-up, the man's eyes narrowing with a sly gleam, café umbrella shadow, soft hand-drawn storybook texture, cinematic depth",
+   "motion": "his eyes narrow, quick push-in",
+   "character": "lustig"
+  },
+  {
+   "narration": "He poses as a top government official.",
+   "emphasis": [
+    "official"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, the man stamping official-looking letterheads at a desk, a French flag behind him",
+   "motion": "the stamp thumps down, camera drifts in",
+   "character": "lustig"
+  },
+  {
+   "narration": "He invites scrap dealers to an expensive hotel.",
+   "emphasis": [
+    "hotel"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide shot, five scrap dealers in bowler hats seated in a gilded hotel suite, chandeliers, champagne",
+   "motion": "the dealers lean in, camera cranes down"
+  },
+  {
+   "narration": "The government wants to sell the tower, he says. But it must stay secret.",
+   "emphasis": [
+    "secret"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, the man holding a finger to his lips, chandelier light behind him, soft hand-drawn storybook texture, cinematic depth",
+   "motion": "he raises his finger to his lips, push-in",
+   "character": "lustig"
+  },
+  {
+   "narration": "One dealer, André Poisson, is desperate to impress Paris.",
+   "emphasis": [
+    "desperate"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, the bald sweaty dealer's eyes lighting up with ambition, chandelier reflected in them, soft hand-drawn storybook texture, cinematic depth",
+   "motion": "his eyes widen, slow push-in",
+   "character": "poisson"
+  },
+  {
+   "narration": "Poisson pays. Plus a bribe to win the deal.",
+   "emphasis": [
+    "bribe"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, the bald dealer pushing a fat envelope across the table, the con man pocketing it smoothly",
+   "motion": "the envelope vanishes into the jacket, camera pushes in",
+   "character": "poisson"
+  },
+  {
+   "narration": "Lustig leaves for Austria with seventy thousand francs.",
+   "emphasis": [
+    "Austria"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide shot, a steam train leaving a Paris station at night, the con man waving from the window, steam billowing",
+   "motion": "the train pulls away, camera pans",
+   "character": "lustig"
+  },
+  {
+   "narration": "And nobody goes to the police.",
+   "emphasis": [
+    "police"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, the man flipping through newspapers on a Vienna balcony, smiling wider with each page",
+   "motion": "he flips a page, push-in on the smile",
+   "character": "lustig"
+  },
+  {
+   "narration": "So he does something crazy.",
+   "emphasis": [
+    "crazy"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, the man stepping off a train back in Paris, adjusting his hat, the tower in the fog",
+   "motion": "he tips his hat, camera cranes up to the tower",
+   "character": "lustig"
+  },
+  {
+   "narration": "He comes back and tries to sell it again.",
+   "emphasis": [
+    "again"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide shot, the gilded hotel suite with a new row of dealers listening, the con man pacing before them",
+   "motion": "he paces, camera tracks along the dealers",
+   "character": "lustig"
+  },
+  {
+   "narration": "This time, someone calls the police.",
+   "emphasis": [
+    "police"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, a hand cranking an old telephone in a hotel lobby, a whistle blowing outside",
+   "motion": "the crank turns, push-in"
+  },
+  {
+   "narration": "He escapes to America.",
+   "emphasis": [
+    "America"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide shot, an ocean liner sailing past the Statue of Liberty at dawn, the con man on deck",
+   "motion": "the liner glides past, camera cranes up",
+   "character": "lustig"
+  },
+  {
+   "narration": "There, he sells a money box that supposedly prints cash.",
+   "emphasis": [
+    "money"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, a polished mahogany box sliding out a crisp banknote, a buyer's astonished face reflected",
+   "motion": "the note slides out, push-in"
+  },
+  {
+   "narration": "Then he cons the most feared gangster in America. Al Capone.",
+   "emphasis": [
+    "Capone"
+   ],
+   "framing": "close-up",
+   "image_prompt": "low angle close-up, a broad gangster in a fedora chewing a cigar, smoke curling, Chicago office lamplight",
+   "motion": "smoke curls toward the lens, slow push-in",
+   "character": "capone"
+  },
+  {
+   "narration": "He borrows fifty thousand dollars.",
+   "emphasis": [
+    "fifty"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, the gangster sliding stacks of cash to the con man across a mahogany desk, lamplight",
+   "motion": "the cash slides, camera pushes in",
+   "character": "capone"
+  },
+  {
+   "narration": "Two months later, he gives it all back.",
+   "emphasis": [
+    "back"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, the con man returning the same stacks with a sad shrug, the gangster frowning in surprise",
+   "motion": "he shrugs, camera pushes in on the gangster",
+   "character": "lustig"
+  },
+  {
+   "narration": "An honest con man? Capone gives him five thousand to tide him over.",
+   "emphasis": [
+    "honest"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, the gangster peeling off banknotes with a grudging grin, cigar in mouth, soft hand-drawn storybook texture, cinematic depth",
+   "motion": "he hands over the notes, push-in",
+   "character": "capone"
+  },
+  {
+   "narration": "That was the con.",
+   "emphasis": [
+    "con"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, the con man tucking the notes away and winking at the camera, Chicago window behind",
+   "motion": "he winks, quick push-in",
+   "character": "lustig"
+  },
+  {
+   "narration": "But in 1935, he's caught counterfeiting.",
+   "emphasis": [
+    "counterfeiting"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, federal agents bursting into a room full of printing plates, the con man raising his hands",
+   "motion": "the door bursts open, camera whips to his raised hands",
+   "character": "lustig"
+  },
+  {
+   "narration": "He escapes from jail on a homemade rope.",
+   "emphasis": [
+    "rope"
+   ],
+   "framing": "wide",
+   "image_prompt": "low angle wide shot, a figure climbing down a knotted rope from a high stone jail window, city lights below",
+   "motion": "he slides down the rope, camera tracks down"
+  },
+  {
+   "narration": "Twenty-seven days later, they catch him again.",
+   "emphasis": [
+    "again"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, handcuffs snapping shut around wrists in a Pittsburgh street, a detective's grin, soft hand-drawn storybook texture, cinematic depth",
+   "motion": "the cuffs click, push-in"
+  },
+  {
+   "narration": "He's sent to Alcatraz.",
+   "emphasis": [
+    "Alcatraz"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide shot, the island prison in San Francisco Bay under grey fog, a boat approaching",
+   "motion": "fog rolls, camera cranes down"
+  },
+  {
+   "narration": "In 1947, he dies in a prison hospital.",
+   "emphasis": [
+    "1947"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide shot, a quiet prison hospital ward with one occupied bed by the window, pale light",
+   "motion": "the light dims, slow push-in"
+  },
+  {
+   "narration": "His death certificate lists his job.",
+   "emphasis": [
+    "certificate"
+   ],
+   "framing": "close-up",
+   "image_prompt": "extreme close-up, an official form with a fountain pen hovering over it, cold window light",
+   "motion": "the pen lowers, push-in"
+  },
+  {
+   "narration": "Apprentice salesman.",
+   "emphasis": [
+    "salesman"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, the suave man's old portrait smiling slyly, the Eiffel Tower framed behind him, sunset",
+   "motion": "camera slowly pulls back to reveal the tower",
+   "character": "lustig"
+  },
+  {
+   "narration": "He once sold the Eiffel Tower.",
+   "emphasis": [
+    "Eiffel"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide shot, the Eiffel Tower glowing at dusk, a tiny figure with a cane strolling away beneath it",
+   "motion": "the figure tips his hat, camera cranes up",
+   "character": "lustig"
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Victor_Lustig"
+ ]
+}

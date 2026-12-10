@@ -1,0 +1,321 @@
+{
+ "topic": "Vincenzo Peruggia steals the Mona Lisa from the Louvre, 1911",
+ "title": "The Man Who Stole the Mona Lisa",
+ "hook_text": "He stole the Mona Lisa",
+ "style": "story",
+ "category": "education",
+ "description": "In 1911 a man in a white smock walked out of the Louvre with the world's most famous painting. Except back then, it wasn't.",
+ "hashtags": [
+  "monalisa",
+  "history",
+  "truestory",
+  "shorts"
+ ],
+ "tags": [
+  "mona lisa theft",
+  "vincenzo peruggia",
+  "louvre 1911",
+  "art heist"
+ ],
+ "characters": {
+  "peruggia": "a small wiry Italian man around 30 with a thick dark moustache, flat cap, white painter's smock over a dark suit",
+  "picasso": "a young Pablo Picasso, 30, intense black eyes, dark fringe, striped sailor shirt"
+ },
+ "scenes": [
+  {
+   "narration": "A man in a white smock walks out of the Louvre.",
+   "emphasis": [
+    "Louvre"
+   ],
+   "framing": "wide",
+   "image_prompt": "low angle, a moustached man in a white worker's smock striding out of a grand museum service corridor toward camera, morning light shafts",
+   "motion": "he walks toward the lens with quick steps, camera tracks backward",
+   "character": "peruggia"
+  },
+  {
+   "narration": "He's carrying the Mona Lisa.",
+   "emphasis": [
+    "Mona"
+   ],
+   "framing": "close-up",
+   "image_prompt": "extreme close-up, the famous smiling portrait wrapped in a white cloth under a man's arm, her eyes just visible, dusty light",
+   "motion": "the cloth slips to reveal her eyes, push-in"
+  },
+  {
+   "narration": "And a plumber unlocks the door for him.",
+   "emphasis": [
+    "plumber"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, a cheerful plumber in overalls holding a service door open for the man in the smock, warm stairwell light",
+   "motion": "the plumber waves him through, camera pans with the man",
+   "character": "peruggia"
+  },
+  {
+   "narration": "Paris. August 1911.",
+   "emphasis": [
+    "1911"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide establishing shot, the Louvre palace at dawn over the Seine, pink sky, horse carts on the bridge",
+   "motion": "carts roll by, slow crane down"
+  },
+  {
+   "narration": "His name is Vincenzo Peruggia.",
+   "emphasis": [
+    "Vincenzo"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up portrait, the moustached man in a flat cap glancing over his shoulder, nervous half smile, museum gallery behind",
+   "motion": "his eyes dart left, slow push-in",
+   "character": "peruggia"
+  },
+  {
+   "narration": "He dresses like every other worker in the museum.",
+   "emphasis": [
+    "worker"
+   ],
+   "framing": "wide",
+   "image_prompt": "high overhead shot, several workers in identical white smocks walking through a long painted gallery, one carrying a bundle",
+   "motion": "the workers cross the floor, camera cranes down"
+  },
+  {
+   "narration": "Nobody looks twice at one more man in a smock.",
+   "emphasis": [
+    "Nobody"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, a sleepy museum guard yawning on a chair as a smocked figure passes behind him, soft window light",
+   "motion": "the guard yawns, the figure slips past, slow pan"
+  },
+  {
+   "narration": "The next day, an artist sets up his easel to paint her.",
+   "emphasis": [
+    "artist"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, a bearded artist with a beret unfolding an easel in a grand gallery, morning light",
+   "motion": "he unfolds the easel and looks up, camera tilts up with his gaze"
+  },
+  {
+   "narration": "Her spot on the wall is empty.",
+   "emphasis": [
+    "empty"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, four bare hooks on an empty patch of red gallery wall between gilded frames, harsh light",
+   "motion": "very slow push-in on the empty wall"
+  },
+  {
+   "narration": "Paris goes wild.",
+   "emphasis": [
+    "wild"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide shot, a crowd of Parisians in hats waving newspapers on a boulevard, gaslights, autumn haze",
+   "motion": "newspapers flutter, camera cranes up over the crowd"
+  },
+  {
+   "narration": "Police search every room, every cupboard, every train.",
+   "emphasis": [
+    "search"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, two police inspectors with lanterns peering behind statues in a dark gallery, soft hand-drawn storybook texture, cinematic depth",
+   "motion": "lantern beams sweep toward camera"
+  },
+  {
+   "narration": "Then they arrest a young painter.",
+   "emphasis": [
+    "arrest"
+   ],
+   "framing": "mid",
+   "image_prompt": "framed through a doorway, two inspectors leading a startled young painter in a striped shirt out of a cluttered studio",
+   "motion": "they march toward the doorway, camera pulls back",
+   "character": "picasso"
+  },
+  {
+   "narration": "Pablo Picasso.",
+   "emphasis": [
+    "Picasso"
+   ],
+   "framing": "close-up",
+   "image_prompt": "extreme close-up, the young painter's huge black eyes wide with outrage, studio light, soft hand-drawn storybook texture, cinematic depth",
+   "motion": "his eyebrows shoot up, quick push-in",
+   "character": "picasso"
+  },
+  {
+   "narration": "Picasso didn't do it.",
+   "emphasis": [
+    "didn't"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, the young painter walking out of a police station, shrugging, holding his hat, daylight",
+   "motion": "he shrugs and puts on his hat, camera drifts",
+   "character": "picasso"
+  },
+  {
+   "narration": "And two years go by.",
+   "emphasis": [
+    "years"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide shot, the empty gallery wall with seasons changing through the tall window, leaves then snow",
+   "motion": "the window light shifts from summer to winter, slow push-in"
+  },
+  {
+   "narration": "But the real thief has her the whole time.",
+   "emphasis": [
+    "whole"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, the moustached man kneeling by a wooden trunk in a small rented room, candle glow on his face",
+   "motion": "he lifts the lid slowly, light spills onto his face",
+   "character": "peruggia"
+  },
+  {
+   "narration": "In a trunk, in his Paris flat.",
+   "emphasis": [
+    "trunk"
+   ],
+   "framing": "close-up",
+   "image_prompt": "high overhead shot, the famous portrait lying in an open trunk among folded shirts, candlelight",
+   "motion": "candle flickers, camera cranes down"
+  },
+  {
+   "narration": "Then, in 1913, he writes to an art dealer in Florence.",
+   "emphasis": [
+    "Florence"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, the man writing a letter at a small table, a view of Florence rooftops through the window, warm light",
+   "motion": "his pen scratches, camera drifts to the window",
+   "character": "peruggia"
+  },
+  {
+   "narration": "He signs it \"Leonardo.\"",
+   "emphasis": [
+    "Leonardo"
+   ],
+   "framing": "close-up",
+   "image_prompt": "extreme close-up, a fountain pen finishing a looping signature on cream paper, ink glistening, soft hand-drawn storybook texture, cinematic depth",
+   "motion": "the pen lifts with a flourish, push-in"
+  },
+  {
+   "narration": "He wants a reward for bringing her home to Italy.",
+   "emphasis": [
+    "reward"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, the man proudly holding the wrapped painting on a Florence street, church dome behind, golden afternoon",
+   "motion": "he raises his chin proudly, camera cranes up to the dome",
+   "character": "peruggia"
+  },
+  {
+   "narration": "He takes the train to Florence with her in his luggage.",
+   "emphasis": [
+    "Florence"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide shot, a steam train crossing a stone bridge into Florence, the man's silhouette at a carriage window",
+   "motion": "the train rolls across, camera pans with it"
+  },
+  {
+   "narration": "And the police are waiting.",
+   "emphasis": [
+    "police"
+   ],
+   "framing": "mid",
+   "image_prompt": "over the shoulder of the moustached man, two Italian policemen in caps stepping out from a doorway, dusk",
+   "motion": "the policemen step forward, push-in",
+   "character": "peruggia"
+  },
+  {
+   "narration": "In court, he says he did it for Italy.",
+   "emphasis": [
+    "Italy"
+   ],
+   "framing": "mid",
+   "image_prompt": "low angle, the man standing in a wooden courtroom dock with hand on heart, light shafts through high windows",
+   "motion": "he places his hand on his heart, camera cranes up",
+   "character": "peruggia"
+  },
+  {
+   "narration": "But his letters suggest he really wanted the money.",
+   "emphasis": [
+    "money"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, a judge peering over spectacles at an old letter, a raised eyebrow, lamp glow",
+   "motion": "the eyebrow rises, slow push-in"
+  },
+  {
+   "narration": "He serves seven months.",
+   "emphasis": [
+    "seven"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, the man behind cell bars counting days scratched on the wall, grey light, soft hand-drawn storybook texture, cinematic depth",
+   "motion": "he adds a scratch, camera pulls back through the bars",
+   "character": "peruggia"
+  },
+  {
+   "narration": "But here's the part nobody saw coming.",
+   "emphasis": [
+    "nobody"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide shot, the portrait carried back into the Louvre by gloved officials, crowds pressing behind ropes, camera flashes",
+   "motion": "flashes burst, camera tracks with the painting"
+  },
+  {
+   "narration": "Before the theft, she was a painting.",
+   "emphasis": [
+    "painting"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, the portrait hanging quietly among other paintings, one bored visitor walking past, dim gallery",
+   "motion": "the visitor walks past without looking, slow push-in"
+  },
+  {
+   "narration": "After it, she was a legend.",
+   "emphasis": [
+    "legend"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide shot, a huge crowd packed in front of the portrait, phones raised, warm gallery spotlights",
+   "motion": "the crowd surges forward, camera cranes up"
+  },
+  {
+   "narration": "The theft helped make her the most famous painting in the world.",
+   "emphasis": [
+    "famous"
+   ],
+   "framing": "close-up",
+   "image_prompt": "extreme close-up, the portrait's famous smile behind thick glass, reflections of many faces, soft hand-drawn storybook texture, cinematic depth",
+   "motion": "reflections drift across the glass, push-in on the smile"
+  },
+  {
+   "narration": "All because one man walked out the door.",
+   "emphasis": [
+    "door"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, the moustached man in his white smock pausing at the open service door, looking back with a sly grin",
+   "motion": "he tips his cap and steps out, camera holds",
+   "character": "peruggia"
+  },
+  {
+   "narration": "And a plumber held it open.",
+   "emphasis": [
+    "plumber"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, the cheerful plumber closing the service door and whistling, unaware, warm stairwell light, soft hand-drawn storybook texture, cinematic depth",
+   "motion": "the door clicks shut, camera pulls back"
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Vincenzo_Peruggia"
+ ]
+}

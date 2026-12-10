@@ -1,0 +1,322 @@
+{
+ "topic": "The Cardiff Giant hoax, 1869, and P. T. Barnum's copy",
+ "title": "The Fake Giant That Got Faked",
+ "hook_text": "The fake giant",
+ "style": "story",
+ "category": "education",
+ "description": "In 1869 a farm in New York dug up a ten-foot stone giant and charged people to see it. Then America's greatest showman got involved.",
+ "hashtags": [
+  "history",
+  "hoax",
+  "truestory",
+  "shorts"
+ ],
+ "tags": [
+  "cardiff giant",
+  "pt barnum",
+  "famous hoaxes",
+  "1869"
+ ],
+ "characters": {
+  "hull": "George Hull, a lanky sly tobacconist in his 40s with a goatee, bowler hat and checked waistcoat",
+  "barnum": "P. T. Barnum, a big round showman around 60 with curly grey hair, booming grin, red waistcoat and cane",
+  "hannum": "David Hannum, a stout banker with mutton-chop whiskers, top hat and gold watch chain"
+ },
+ "scenes": [
+  {
+   "narration": "Workers are digging a well behind a farmer's barn.",
+   "emphasis": [
+    "well"
+   ],
+   "framing": "mid",
+   "image_prompt": "low angle, two farmhands swinging shovels in a muddy pit behind a red barn, autumn morning haze",
+   "motion": "a shovel swings down toward camera, mud flies"
+  },
+  {
+   "narration": "Their shovels hit stone.",
+   "emphasis": [
+    "stone"
+   ],
+   "framing": "close-up",
+   "image_prompt": "extreme close-up, a shovel blade striking a grey stone foot in the mud, sparks of grit",
+   "motion": "the blade clangs and stops, push-in"
+  },
+  {
+   "narration": "A ten-foot giant, lying in the dirt.",
+   "emphasis": [
+    "giant"
+   ],
+   "framing": "wide",
+   "image_prompt": "high overhead shot, a huge stone man lying in a muddy pit with two tiny farmhands staring down at him",
+   "motion": "camera cranes slowly up and away"
+  },
+  {
+   "narration": "Cardiff, New York. October 1869.",
+   "emphasis": [
+    "1869"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide establishing shot, a small farm in rolling hills with autumn trees, a crowd of buggies arriving",
+   "motion": "buggies roll in, slow crane down"
+  },
+  {
+   "narration": "The farmer starts charging fifty cents a look.",
+   "emphasis": [
+    "fifty"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, a grinning farmer collecting coins at a tent flap, a long queue of townsfolk behind",
+   "motion": "he pockets a coin and tips his hat, camera pans down the queue"
+  },
+  {
+   "narration": "Fifteen minutes each.",
+   "emphasis": [
+    "Fifteen"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, a farmer's pocket watch ticking in his palm, the tent and crowd blurred behind",
+   "motion": "the second hand ticks, push-in"
+  },
+  {
+   "narration": "Is it a petrified man?",
+   "emphasis": [
+    "petrified"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, the stone giant's calm face lit by lantern light inside a tent, gawkers' silhouettes around",
+   "motion": "lantern light flickers across the face, slow push-in"
+  },
+  {
+   "narration": "A giant from the Bible?",
+   "emphasis": [
+    "Bible"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, a preacher in black raising a Bible over the stone giant, astonished visitors behind",
+   "motion": "he raises the book higher, camera cranes up"
+  },
+  {
+   "narration": "But here's the truth.",
+   "emphasis": [
+    "truth"
+   ],
+   "framing": "close-up",
+   "image_prompt": "extreme close-up, a sly eye winking under a bowler hat brim, lamplit workshop, soft hand-drawn storybook texture, cinematic depth",
+   "motion": "the eye winks, quick push-in",
+   "character": "hull"
+  },
+  {
+   "narration": "The giant is a fake. Carved out of gypsum.",
+   "emphasis": [
+    "fake"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, two stonecutters chiselling the giant's face from a huge pale block in a dim workshop, dust in the lamplight",
+   "motion": "chisels tap, dust drifts, camera pans along the block"
+  },
+  {
+   "narration": "It was planned by a man named George Hull.",
+   "emphasis": [
+    "Hull"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up portrait, a lanky goateed man in a bowler hat and checked waistcoat smirking, workshop dust behind",
+   "motion": "he smirks and tips his hat, slow push-in",
+   "character": "hull"
+  },
+  {
+   "narration": "Hull had argued with a preacher about giants in the Bible. And lost.",
+   "emphasis": [
+    "lost"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, the goateed man arguing with a red-faced preacher at a revival tent, lanterns glowing",
+   "motion": "the preacher wags a finger, the man folds his arms, camera drifts",
+   "character": "hull"
+  },
+  {
+   "narration": "So he had one made. To make fools of the believers.",
+   "emphasis": [
+    "fools"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, the goateed man grinning as he pats the stone giant's chest, lantern light, soft hand-drawn storybook texture, cinematic depth",
+   "motion": "he pats the stone, camera pushes in on his grin",
+   "character": "hull"
+  },
+  {
+   "narration": "Then the greatest showman in America shows up.",
+   "emphasis": [
+    "showman"
+   ],
+   "framing": "wide",
+   "image_prompt": "low angle wide shot, a big round showman in a red waistcoat stepping out of a fancy carriage at the farm, crowd parting",
+   "motion": "he plants his cane, camera cranes down",
+   "character": "barnum"
+  },
+  {
+   "narration": "P. T. Barnum.",
+   "emphasis": [
+    "Barnum"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up portrait, the curly-haired showman beaming, red waistcoat, top hat, golden afternoon light, soft hand-drawn storybook texture, cinematic depth",
+   "motion": "his grin widens, slow push-in",
+   "character": "barnum"
+  },
+  {
+   "narration": "He offers fifty thousand dollars for the giant.",
+   "emphasis": [
+    "thousand"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, the showman fanning a thick stack of banknotes at a stern banker with mutton-chop whiskers",
+   "motion": "he fans the notes, camera pushes between them",
+   "character": "barnum"
+  },
+  {
+   "narration": "The owners say no.",
+   "emphasis": [
+    "no"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, the whiskered banker folding his arms with a firm shake of the head, tent behind",
+   "motion": "he shakes his head, push-in",
+   "character": "hannum"
+  },
+  {
+   "narration": "So Barnum has his own giant made.",
+   "emphasis": [
+    "own"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, plaster workers pouring white plaster into a giant mould in a New York workshop, gaslight",
+   "motion": "plaster pours, camera cranes over the mould"
+  },
+  {
+   "narration": "He puts it on show in New York.",
+   "emphasis": [
+    "New"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide shot, a busy New York street with a huge painted banner of a giant over a museum entrance, crowds",
+   "motion": "crowds stream in, camera cranes up the banner"
+  },
+  {
+   "narration": "And says his is the real one.",
+   "emphasis": [
+    "real"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, the showman winking at the camera beside his white plaster giant, stage lights, soft hand-drawn storybook texture, cinematic depth",
+   "motion": "he winks, quick push-in",
+   "character": "barnum"
+  },
+  {
+   "narration": "Now there are two fake giants.",
+   "emphasis": [
+    "two"
+   ],
+   "framing": "wide",
+   "image_prompt": "split framing wide shot, the grey stone giant on the left and the white plaster giant on the right, both in tents",
+   "motion": "camera slowly pans from one to the other"
+  },
+  {
+   "narration": "The giant's owner, David Hannum, watches the crowds pay to see Barnum's.",
+   "emphasis": [
+    "Hannum"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, the whiskered banker peering through a crowd at the plaster giant, scowling, gaslight",
+   "motion": "he scowls and pushes through, camera follows",
+   "character": "hannum"
+  },
+  {
+   "narration": "He's quoted saying: \"There's a sucker born every minute.\"",
+   "emphasis": [
+    "sucker"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, the whiskered banker muttering to himself, a crowd of gawkers reflected in his spectacles",
+   "motion": "his lips purse, slow push-in",
+   "character": "hannum"
+  },
+  {
+   "narration": "A line people still blame on Barnum.",
+   "emphasis": [
+    "Barnum"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, the showman chuckling and pointing at himself, stage lights behind, soft hand-drawn storybook texture, cinematic depth",
+   "motion": "he shrugs grandly, camera pulls back",
+   "character": "barnum"
+  },
+  {
+   "narration": "Then Hannum sues Barnum, for calling his giant a fake.",
+   "emphasis": [
+    "sues"
+   ],
+   "framing": "wide",
+   "image_prompt": "low angle wide shot, a grand courtroom with the banker and the showman glaring at each other across the aisle",
+   "motion": "they both stand, camera cranes up"
+  },
+  {
+   "narration": "The judge has one condition.",
+   "emphasis": [
+    "condition"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, an old judge with white whiskers leaning over the bench, peering down, window light",
+   "motion": "he leans forward, push-in"
+  },
+  {
+   "narration": "The giant must swear in court that it's real.",
+   "emphasis": [
+    "swear"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, the stone giant propped up in a witness box with a Bible placed on its chest, a baffled clerk",
+   "motion": "the clerk waits, camera drifts to the giant's blank face"
+  },
+  {
+   "narration": "It doesn't.",
+   "emphasis": [
+    "doesn't"
+   ],
+   "framing": "close-up",
+   "image_prompt": "extreme close-up, the giant's stone lips, perfectly still, dust motes floating, soft hand-drawn storybook texture, cinematic depth",
+   "motion": "nothing moves, the camera holds"
+  },
+  {
+   "narration": "The judge rules you can't be sued for calling a fake giant a fake.",
+   "emphasis": [
+    "fake"
+   ],
+   "framing": "mid",
+   "image_prompt": "mid shot, the judge banging his gavel while the showman throws his hat in the air, light shafts",
+   "motion": "the gavel bangs, the hat flies",
+   "character": "barnum"
+  },
+  {
+   "narration": "The real fake still lies in a museum in Cooperstown.",
+   "emphasis": [
+    "museum"
+   ],
+   "framing": "wide",
+   "image_prompt": "wide shot, the stone giant lying in a quiet museum pit, a few modern visitors leaning over the rail, soft light",
+   "motion": "visitors lean closer, slow push-in"
+  },
+  {
+   "narration": "And people still pay to see it.",
+   "emphasis": [
+    "pay"
+   ],
+   "framing": "close-up",
+   "image_prompt": "close-up, a child's hand dropping a coin into a donation box beside the giant's stone foot",
+   "motion": "the coin drops, camera tilts up the giant"
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Cardiff_Giant"
+ ]
+}
